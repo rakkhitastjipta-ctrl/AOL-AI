@@ -66,27 +66,43 @@ Dataset:
   bungkus snack dan bungkus plastik lain ke "multilayer" (277), foil dan
   kaleng ke "metal" (303), kertas ke "paper" (112), plastik film ke
   "plastic" (432).
+- Recyclable and Household Waste Classification dari Kaggle [10]. Dipakai
+  600 foto dunia nyata (majalah, koran, kertas HVS, masing-masing 200) untuk
+  kelas "paper" di versi 5. Di versi 5, potongan kertas TACO juga dibuat ulang
+  dengan tambahan kantong kertas dan kertas bungkus (130 potongan, mengganti
+  112 potongan lama).
 
-- Jumlah kategori versi 3 dan 4: 13 (battery, biological, brown-glass,
+- Jumlah kategori versi 3 sampai 5: 13 (battery, biological, brown-glass,
   cardboard, clothes, green-glass, metal, multilayer, paper, plastic, shoes,
   trash, white-glass)
-- Total foto versi 4: 17.155 (80% latih, 20% uji)
-- Model: transfer learning MobileNetV2, dilatih empat kali:
+- Total foto versi 5: 17.776 (80% latih, 20% uji)
+- Model: transfer learning MobileNetV2, dilatih lima kali:
 
-| | Versi 1 | Versi 2 | Versi 3 | Versi 4 |
-|---|---|---|---|---|
-| Jumlah kelas | 12 | 12 | 13 | 13 |
-| Cara latih | 5 epoch, lapisan dasar dibekukan | + fine-tuning, augmentasi, bobot kelas | + kelas multilayer | + foto TACO |
-| Foto uji | 3.103 | 3.103 | 3.206 | 3.431 |
-| **Akurasi data uji** | **92,68%** | **94,68%** | **94,45%** | **93,35%** |
-| Kaca bening | 59,4% | 73,4% | 73,9% | 85,9% |
-| Kaca cokelat | 81,2% | 87,2% | 88,7% | 90,0% |
-| Kaca hijau | 85,2% | 90,4% | 93,0% | 91,1% |
-| Logam | 87,5% | 91,1% | 96,4% | 87,3% |
-| Kertas | 88,4% | 91,4% | 88,3% | 83,4% |
-| Plastik | 90,8% | 90,2% | 90,4% | 80,0% |
-| Sampah campur | 93,4% | 99,3% | 90,9% | 98,6% |
-| Kemasan multilayer | - | - | 99,0% | 90,8% |
+| | Versi 1 | Versi 2 | Versi 3 | Versi 4 | Versi 5 |
+|---|---|---|---|---|---|
+| Jumlah kelas | 12 | 12 | 13 | 13 | 13 |
+| Cara latih | 5 epoch, lapisan dasar dibekukan | + fine-tuning, augmentasi, bobot kelas | + kelas multilayer | + foto TACO | + 730 foto kertas dunia nyata |
+| Foto uji | 3.103 | 3.103 | 3.206 | 3.431 | 3.555 |
+| **Akurasi data uji** | **92,68%** | **94,68%** | **94,45%** | **93,35%** | **93,31%** |
+| Kaca bening | 59,4% | 73,4% | 73,9% | 85,9% | 86,4% |
+| Kaca cokelat | 81,2% | 87,2% | 88,7% | 90,0% | 94,1% |
+| Kaca hijau | 85,2% | 90,4% | 93,0% | 91,1% | 92,1% |
+| Logam | 87,5% | 91,1% | 96,4% | 87,3% | 84,0% |
+| Kertas | 88,4% | 91,4% | 88,3% | 83,4% | 87,0% |
+| Plastik | 90,8% | 90,2% | 90,4% | 80,0% | 87,1% |
+| Sampah campur | 93,4% | 99,3% | 90,9% | 98,6% | 97,0% |
+| Kemasan multilayer | - | - | 99,0% | 90,8% | 85,6% |
+
+- Alasan versi 5: saat dicoba di web, bungkus lada KFC yang terbuat dari
+  kertas ditebak kemasan multilayer. Foto kertas di dataset awal kebanyakan
+  lembaran polos, jadi bungkus kecil bergambar lebih mirip multilayer.
+- Uji tambahan versi 5 dengan 150 foto kertas dunia nyata dari [10] yang
+  tidak dipakai saat latihan: versi 4 benar 66,7%, versi 5 benar 96,0%.
+  Tidak ada foto yang ditebak multilayer oleh versi 5 (versi 4: 1 foto).
+- Kekurangan versi 5: akurasi multilayer turun dari 90,8% ke 85,6%, dan
+  logam dari 87,3% ke 84,0%. Dataset umum juga tidak punya foto bungkus
+  kertas kecil seperti bungkus lada atau gula, jadi kasus itu belum tentu
+  sudah benar.
 
 - Akurasi versi 4 terlihat turun, tapi data ujinya juga berbeda. Versi 4
   diuji dengan foto TACO yang lebih sulit: bendanya kusut, kotor, dan
@@ -160,6 +176,9 @@ Lisensi CC BY 4.0. https://universe.roboflow.com/anshus-vision-space/meds-hvlge-
 [9] P. F. Proença and P. Simões, "TACO: Trash Annotations in Context for
 Litter Detection," arXiv:2003.06975, 2020. https://arxiv.org/abs/2003.06975
 (dataset: https://www.kaggle.com/datasets/kneroma/tacotrashdataset)
+
+[10] A. King, "Recyclable and Household Waste Classification," Kaggle, 2024.
+https://www.kaggle.com/datasets/alistairking/recyclable-and-household-waste-classification
 
 > Semua sitasi di atas adalah sumber nyata. Periksa ulang tiap tautan dan
 > sesuaikan gaya penulisan (APA/IEEE) dengan ketentuan dosen.
