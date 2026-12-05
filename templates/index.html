@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Waste Classification AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Waste Classification AI</h1>
+    <p>Arahkan sampah ke kamera. Aplikasi akan menebak jenisnya, apakah bisa
+      didaur ulang, dan harus dibuang ke tempat sampah yang mana.</p>
+  </header>
+
+  <main>
+    <section class="camera card">
+      <div class="video-wrap">
+        <video id="video" autoplay playsinline muted class="mirror"></video>
+        <div class="guide"></div>
+        <div id="badge" class="badge hidden"></div>
+        <div id="placeholder" class="placeholder">
+          <p>Kamera belum aktif</p>
+          <p class="small">Klik "Mulai Kamera" di bawah</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="btn-start" class="btn primary">Mulai Kamera</button>
+        <button id="btn-stop" class="btn" disabled>Berhenti</button>
+        <label class="toggle">
+          <input type="checkbox" id="mirror" checked> Mode cermin
+        </label>
+      </div>
+      <p class="small muted">Taruh satu benda di dalam kotak, dengan latar polos dan cahaya cukup.</p>
+    </section>
+
+    <section class="result card" id="result">
+      <p class="muted center">Hasil akan muncul di sini.</p>
+    </section>
+  </main>
+
+  <section class="card info">
+    <h2>Jenis sampah yang dikenali</h2>
+    <div class="grid">
+      {% for it in items %}
+      <div class="item">
+        <span class="dot" style="background: {{ it.bin_color }}"></span>
+        <div>
+          <b>{{ it.name }}</b>
+          <span class="small muted">
+            {% if it.recycle == 'ya' %}Bisa didaur ulang
+            {% elif it.recycle == 'khusus' %}Daur ulang khusus
+            {% else %}Tidak bisa didaur ulang{% endif %}
+          </span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <h2>Arti warna tempat sampah</h2>
+    <div class="bins">
+      {% for b in bins %}
+      <div class="bin"><span class="dot" style="background: {{ b.color }}"></span>
+        <b>{{ b.name }}</b>&nbsp;<span class="muted">{{ b.desc }}</span></div>
+      {% endfor %}
+    </div>
+    <p class="small muted">Warna mengikuti Permen PU No. 03/PRT/M/2013.</p>
+  </section>
+
+  <footer>
+    Proyek AoL COMP6056001 Artificial Intelligence &middot; SDG 11 &amp; 13
+    &middot; Model MobileNetV2, 13 jenis, akurasi uji 93,35%
+  </footer>
+
+  <canvas id="canvas" hidden></canvas>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

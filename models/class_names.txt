@@ -1,0 +1,13 @@
+battery
+biological
+brown-glass
+cardboard
+clothes
+green-glass
+metal
+multilayer
+paper
+plastic
+shoes
+trash
+white-glass

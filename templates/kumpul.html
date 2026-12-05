@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kumpulkan Foto - Waste Classification AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Kumpulkan Foto Latih</h1>
+    <p>Foto benda dari banyak sudut, latar, dan cahaya. Satu klik = satu foto.
+      Setelah cukup, latih ulang model dengan <code>python src/train.py</code>.</p>
+  </header>
+
+  <main>
+    <section class="camera card">
+      <div class="video-wrap">
+        <video id="video" autoplay playsinline muted class="mirror"></video>
+        <div class="guide"></div>
+      </div>
+      <div class="controls">
+        <select id="folder" class="btn">
+          {% for f in folders %}
+          <option value="{{ f }}" {% if f == 'multilayer' %}selected{% endif %}>{{ f }}</option>
+          {% endfor %}
+        </select>
+        <button id="btn-shot" class="btn primary">Ambil Foto</button>
+      </div>
+      <p id="status" class="small muted">Belum ada foto diambil.</p>
+    </section>
+
+    <section class="card">
+      <h2>Tips</h2>
+      <p class="tip">Ganti posisi benda setiap foto. Jangan ambil foto yang sama berkali-kali.</p>
+      <p class="tip">Untuk kelas multilayer: sachet kopi, sachet sampo, bungkus mi instan,
+        bungkus snack, bungkus permen, bungkus obat.</p>
+      <p class="tip">Pakai latar yang beda-beda: meja, lantai, tangan.</p>
+      <p><a href="/">Kembali ke halaman utama</a></p>
+    </section>
+  </main>
+
+  <canvas id="canvas" hidden></canvas>
+  <script>
+    const video = document.getElementById("video");
+    const canvas = document.getElementById("canvas");
+    const status = document.getElementById("status");
+
+    navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1920 }, height: { ideal: 1080 } } })
+      .then((s) => { video.srcObject = s; })
+      .catch(() => { status.textContent = "Kamera tidak bisa dibuka."; });
+
+    document.getElementById("btn-shot").addEventListener("click", () => {
+      // simpan potongan kotak di tengah, sama seperti yang dibaca model
+      const s = Math.min(video.videoWidth, video.videoHeight) * 0.6;  // sama dengan CROP di src/app.py
+      canvas.width = 640;
+      canvas.height = 640;
+      canvas.getContext("2d").drawImage(video, (video.videoWidth - s) / 2,
+        (video.videoHeight - s) / 2, s, s, 0, 0, 640, 640);
+      canvas.toBlob(async (blob) => {
+        const form = new FormData();
+        form.append("image", blob, "foto.jpg");
+        form.append("folder", document.getElementById("folder").value);
+        const res = await fetch("/simpan", { method: "POST", body: form });
+        const data = await res.json();
+        status.textContent = res.ok
+          ? `Tersimpan: ${data.saved}. Total di folder ini: ${data.total} foto.`
+          : "Gagal menyimpan.";
+      }, "image/jpeg", 0.9);
+    });
+  </script>
+</body>
+</html>

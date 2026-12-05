@@ -1,0 +1,5 @@
+tensorflow>=2.16
+flask>=3.0
+numpy>=1.26
+pillow>=10.2
+kaggle>=1.6

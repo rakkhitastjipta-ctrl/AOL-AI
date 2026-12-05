@@ -1,0 +1,34 @@
+# Kerangka Slide Presentasi — Waste Classification AI
+
+1. **Judul**
+   - Waste Classification AI
+   - Nama kelompok, NIM, mata kuliah, dosen
+
+2. **Masalah**
+   - Sampah kota Indonesia naik: 43 juta ton (2023), +56% dari 2019
+   - Pemilahan manual: lambat, salah, sampah salah pilah dibakar/dibuang
+
+3. **Kaitan SDG**
+   - #11 Kota berkelanjutan + #13 Aksi iklim
+
+4. **Ide Solusi**
+   - Aplikasi: unggah foto sampah → tebak kategori + tingkat yakin
+
+5. **Cara Kerja (AI)**
+   - Kumpul foto → latih model (transfer learning MobileNetV2) → aplikasi web
+
+6. **Demo**
+   - Tampilkan aplikasi: unggah foto, lihat hasil tebakan
+
+7. **Hasil**
+   - Akurasi data uji: v1 92,68% -> v2 94,68% -> v3 94,45% (13 kelas) -> v4 93,35% (+ foto TACO, data uji lebih sulit)
+   - Kelas baru: Kemasan Multilayer (bungkus obat), karena bungkus paracetamol dulu ditebak kertas
+
+8. **Keterbatasan & Pengembangan**
+   - [ISI: jumlah foto, variasi, rencana lanjut]
+
+9. **Kesimpulan**
+   - Ringkas masalah, solusi, hasil
+
+10. **Kontribusi Anggota + Daftar Pustaka**
+    - Tabel kontribusi singkat + 5+ sumber
