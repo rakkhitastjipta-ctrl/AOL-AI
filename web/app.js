@@ -42,14 +42,15 @@ async function init() {
 function showClassList() {
   document.getElementById("class-grid").innerHTML = classes.map((c) => `
     <div class="item"><span class="dot" style="background:${c.bin.color}"></span>
-      <div><b>${c.name}</b><span class="small muted">${RECYCLE_TEXT[c.recycle]}</span></div>
+      <div><b>${c.name}</b><span class="small muted">${c.bin.jenis}</span></div>
     </div>`).join("");
 
+  const order = ["Merah", "Hijau", "Kuning", "Biru", "Abu-abu"];
   const bins = {};
   for (const c of classes) bins[c.bin.name] = c.bin;
-  document.getElementById("bin-list").innerHTML = Object.values(bins).map((b) => `
+  document.getElementById("bin-list").innerHTML = order.filter((n) => bins[n]).map((n) => bins[n]).map((b) => `
     <div class="bin"><span class="dot" style="background:${b.color}"></span>
-      <b>${b.name}</b>&nbsp;<span class="muted">${b.desc}</span></div>`).join("");
+      <b>${b.jenis}</b>&nbsp;<span class="muted">(${b.name}) ${b.desc}</span></div>`).join("");
 }
 
 // Tebak satu gambar (video atau <img>). Hasil: daftar kelas + peluang, urut dari terbesar.
@@ -104,33 +105,43 @@ function showResult(list) {
     .sort((a, b) => b.prob - a.prob);
   const top = items[0];
 
-  badge.textContent = `${top.name}  ${Math.round(top.prob * 100)}%`;
-  badge.style.background = top.bin.color;
+  // jumlahkan peluang per jenis sampah (5 jenis Permen PU No. 03/PRT/M/2013)
+  const groups = {};
+  for (const r of items) {
+    const g = groups[r.bin.jenis] || (groups[r.bin.jenis] = { ...r.bin, prob: 0 });
+    g.prob += r.prob;
+  }
+  const jenis = Object.values(groups).sort((a, b) => b.prob - a.prob);
+  const best = jenis[0];
+
+  badge.textContent = `${best.jenis}  ${Math.round(best.prob * 100)}%`;
+  badge.style.background = best.color;
   badge.classList.remove("hidden");
 
   let bars = "";
-  for (const r of items.slice(0, 3)) {
+  for (const g of jenis.slice(0, 3)) {
+    const p = Math.min(g.prob, 1);
     bars += `
-      <div class="row"><span>${r.name}</span><span>${Math.round(r.prob * 100)}%</span></div>
-      <div class="bar"><div style="width:${r.prob * 100}%;background:${r.bin.color}"></div></div>`;
+      <div class="row"><span>${g.jenis}</span><span>${Math.round(p * 100)}%</span></div>
+      <div class="bar"><div style="width:${p * 100}%;background:${g.color}"></div></div>`;
   }
 
-  const warn = top.prob < MIN_CONF
+  const warn = best.prob < MIN_CONF
     ? `<p class="warn">Belum yakin. Dekatkan benda dan pastikan cahaya cukup.</p>`
     : "";
 
   resultBox.innerHTML = `
-    <h3>${top.name}</h3>
-    <p class="conf">${Math.round(top.prob * 100)}% yakin</p>
+    <h3>${best.jenis}</h3>
+    <p class="conf">${Math.round(Math.min(best.prob, 1) * 100)}% yakin</p>
     ${warn}
-    <span class="tag ${top.recycle}">${RECYCLE_TEXT[top.recycle]}</span>
     <div class="binbox">
-      <div class="swatch" style="background:${top.bin.color}"></div>
-      <div><b>Tempat sampah ${top.bin.name}</b><br>
-        <span class="small muted">${top.bin.desc}</span></div>
+      <div class="swatch" style="background:${best.color}"></div>
+      <div><b>Tempat sampah ${best.name}</b><br>
+        <span class="small muted">${best.desc}</span></div>
     </div>
+    <p class="small muted">Terdeteksi sebagai: <b>${top.name}</b> (${Math.round(top.prob * 100)}%)</p>
     <p class="tip">${top.tip}</p>
-    <p class="small muted">3 tebakan teratas</p>
+    <p class="small muted">3 jenis teratas</p>
     ${bars}`;
 }
 

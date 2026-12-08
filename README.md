@@ -64,8 +64,9 @@ python src/app.py
 ```
 Buka [http://127.0.0.1:5000](http://127.0.0.1:5000) di browser. Klik **Mulai Kamera**,
 izinkan kamera, lalu arahkan sampah ke kotak di tengah.
-Aplikasi menampilkan jenis sampah, apakah bisa didaur ulang, dan warna
-tempat sampah yang tepat.
+Aplikasi menampilkan jenis sampah menurut Pasal 15 Permen PU No. 03/PRT/M/2013
+(B3, mudah terurai, guna ulang, daur ulang, residu), warna tempat sampahnya,
+dan benda yang terdeteksi.
 
 ### 6. (Opsional) Tambah foto latih sendiri
 Buka [http://127.0.0.1:5000/kumpul](http://127.0.0.1:5000/kumpul), pilih folder kelas,
