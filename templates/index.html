@@ -48,24 +48,20 @@
         <span class="dot" style="background: {{ it.bin_color }}"></span>
         <div>
           <b>{{ it.name }}</b>
-          <span class="small muted">
-            {% if it.recycle == 'ya' %}Bisa didaur ulang
-            {% elif it.recycle == 'khusus' %}Daur ulang khusus
-            {% else %}Tidak bisa didaur ulang{% endif %}
-          </span>
+          <span class="small muted">{{ it.jenis }}</span>
         </div>
       </div>
       {% endfor %}
     </div>
 
-    <h2>Arti warna tempat sampah</h2>
+    <h2>5 jenis sampah dan warna tempat sampahnya</h2>
     <div class="bins">
       {% for b in bins %}
       <div class="bin"><span class="dot" style="background: {{ b.color }}"></span>
-        <b>{{ b.name }}</b>&nbsp;<span class="muted">{{ b.desc }}</span></div>
+        <b>{{ b.jenis }}</b>&nbsp;<span class="muted">({{ b.name }}) {{ b.desc }}</span></div>
       {% endfor %}
     </div>
-    <p class="small muted">Warna mengikuti Permen PU No. 03/PRT/M/2013.</p>
+    <p class="small muted">Jenis sampah mengikuti Pasal 15 Permen PU No. 03/PRT/M/2013.</p>
   </section>
 
   <footer>

@@ -124,6 +124,34 @@ Dataset:
   Foto TACO kebanyakan diambil di Eropa.
 - Screenshot aplikasi: [LAMPIRKAN — jalankan app lalu unggah foto, screenshot hasilnya]
 
+Pengelompokan ke 5 jenis sampah:
+
+Hasil di aplikasi mengikuti Pasal 15 Permen PU No. 03/PRT/M/2013 [11], yang
+membagi sampah menjadi paling sedikit 5 jenis. Model tetap mengenali 13 benda,
+lalu aplikasi menjumlahkan peluang benda-benda dalam satu jenis.
+
+| Jenis (Pasal 15) | Warna wadah | Kelas model | Akurasi uji |
+|---|---|---|---|
+| Sampah B3 | merah | baterai, kemasan obat/multilayer | 91,3% (333 foto) |
+| Sampah mudah terurai | hijau | organik | 98,1% (206 foto) |
+| Sampah guna ulang | kuning | kardus, logam/kaleng, sepatu | 91,3% (794 foto) |
+| Sampah daur ulang | biru | kertas, plastik, kaca (3 warna), pakaian | 97,3% (2.090 foto) |
+| Sampah lainnya (residu) | abu-abu | sampah campur | 95,5% (132 foto) |
+| **Total** | | | **95,39% (3.555 foto)** |
+
+- Dasar pembagian: ayat (2) menyebut kemasan obat-obatan sebagai B3, ayat (4)
+  menyebut kardus, botol minuman, dan kaleng sebagai guna ulang, dan ayat (5)
+  menyebut sisa kain, plastik, kertas, dan kaca sebagai daur ulang. Sepatu
+  tidak disebut, jadi kami masukkan ke guna ulang karena bisa dipakai lagi
+  tanpa diolah.
+- Kelas multilayer juga berisi bungkus snack dari TACO, yang seharusnya masuk
+  residu. Karena satu kelas hanya bisa masuk satu jenis, kelas ini dimasukkan
+  ke B3 karena sebagian besar fotonya bungkus obat (516 dari 796 foto).
+- Kesalahan terbanyak: guna ulang ditebak daur ulang (56 foto), B3 ditebak
+  daur ulang (25 foto), dan daur ulang ditebak guna ulang (24 foto).
+- Warna wadah: [CEK — PDF Permen PU yang kami pakai tidak memuat lampiran
+  warna wadah. Pastikan warna di tabel sesuai lampiran peraturan.]
+
 Angka di atas adalah hasil latihan nyata pada [TANGGAL LATIHAN]. Silakan latih
 ulang jika dataset diubah.
 
@@ -179,6 +207,11 @@ Litter Detection," arXiv:2003.06975, 2020. https://arxiv.org/abs/2003.06975
 
 [10] A. King, "Recyclable and Household Waste Classification," Kaggle, 2024.
 https://www.kaggle.com/datasets/alistairking/recyclable-and-household-waste-classification
+
+[11] Kementerian Pekerjaan Umum, "Peraturan Menteri Pekerjaan Umum Republik
+Indonesia Nomor 03/PRT/M/2013 tentang Penyelenggaraan Prasarana dan Sarana
+Persampahan dalam Penanganan Sampah Rumah Tangga dan Sampah Sejenis Sampah
+Rumah Tangga," Berita Negara RI Tahun 2013 Nomor 470, 2013.
 
 > Semua sitasi di atas adalah sumber nyata. Periksa ulang tiap tautan dan
 > sesuaikan gaya penulisan (APA/IEEE) dengan ketentuan dosen.

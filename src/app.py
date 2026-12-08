@@ -32,11 +32,12 @@ DEBUG_DIR = os.environ.get("WCA_DEBUG_DIR")
 
 # Warna tempat sampah mengikuti Permen PU No. 03/PRT/M/2013
 BINS = {
-    "hijau": {"name": "Hijau", "desc": "sampah mudah terurai", "color": "#2e7d32"},
-    "biru": {"name": "Biru", "desc": "sampah daur ulang", "color": "#1565c0"},
-    "kuning": {"name": "Kuning", "desc": "sampah guna ulang", "color": "#f9a825"},
-    "merah": {"name": "Merah", "desc": "limbah B3", "color": "#c62828"},
-    "abu": {"name": "Abu-abu", "desc": "sampah residu", "color": "#616161"},
+    # 5 jenis sampah menurut Pasal 15 ayat (1) Permen PU No. 03/PRT/M/2013
+    "merah": {"name": "Merah", "jenis": "Sampah B3", "desc": "mengandung bahan berbahaya dan beracun", "color": "#c62828"},
+    "hijau": {"name": "Hijau", "jenis": "Sampah Mudah Terurai", "desc": "sisa makanan, daun, serasah", "color": "#2e7d32"},
+    "kuning": {"name": "Kuning", "jenis": "Sampah Guna Ulang", "desc": "bisa dipakai lagi tanpa diolah", "color": "#f9a825"},
+    "biru": {"name": "Biru", "jenis": "Sampah Daur Ulang", "desc": "bisa dipakai lagi setelah diolah", "color": "#1565c0"},
+    "abu": {"name": "Abu-abu", "jenis": "Sampah Lainnya (Residu)", "desc": "tidak bisa dipakai lagi", "color": "#616161"},
 }
 
 # info tiap kelas model
@@ -50,19 +51,18 @@ CLASS_INFO = {
                    "tip": "Tidak didaur ulang, tapi bisa dijadikan kompos."},
     "brown-glass": {"name": "Kaca Cokelat", "recycle": "ya", "bin": "biru",
                     "tip": "Hati-hati jika pecah. Bungkus dulu sebelum dibuang."},
-    "cardboard": {"name": "Kardus", "recycle": "ya", "bin": "biru",
+    "cardboard": {"name": "Kardus", "recycle": "ya", "bin": "kuning",
                   "tip": "Lipat supaya hemat tempat. Pastikan tidak basah."},
-    "clothes": {"name": "Pakaian", "recycle": "tidak", "bin": "kuning",
-                "tip": "Jika masih layak, donasikan atau pakai ulang."},
+    "clothes": {"name": "Pakaian", "recycle": "ya", "bin": "biru",
+                "tip": "Kain bisa didaur ulang. Jika masih layak, donasikan."},
     "green-glass": {"name": "Kaca Hijau", "recycle": "ya", "bin": "biru",
                     "tip": "Hati-hati jika pecah. Bungkus dulu sebelum dibuang."},
-    "metal": {"name": "Logam / Kaleng", "recycle": "ya", "bin": "biru",
+    "metal": {"name": "Logam / Kaleng", "recycle": "ya", "bin": "kuning",
               "tip": "Bilas kaleng dulu supaya tidak bau."},
-    "multilayer": {"name": "Kemasan Multilayer", "recycle": "tidak", "bin": "abu",
-                   "tip": "Bungkus obat, sachet, dan bungkus snack terbuat dari "
-                          "lapisan foil dan plastik yang menempel. Susah didaur "
-                          "ulang, jadi buang ke residu. Sisa obat jangan ikut "
-                          "dibuang, kumpulkan terpisah."},
+    "multilayer": {"name": "Kemasan Obat / Multilayer", "recycle": "khusus", "bin": "merah",
+                   "tip": "Kemasan obat-obatan termasuk sampah B3. Kumpulkan "
+                          "terpisah bersama sisa obatnya. Bungkus snack atau "
+                          "sachet biasa buang ke residu (abu-abu)."},
     "paper": {"name": "Kertas", "recycle": "ya", "bin": "biru",
               "tip": "Pastikan kering dan tidak berminyak."},
     "plastic": {"name": "Plastik", "recycle": "ya", "bin": "biru",
@@ -105,7 +105,8 @@ def predict(image):
 
 @app.route("/")
 def index():
-    items = [{**CLASS_INFO[c], "bin_color": BINS[CLASS_INFO[c]["bin"]]["color"]}
+    items = [{**CLASS_INFO[c], "bin_color": BINS[CLASS_INFO[c]["bin"]]["color"],
+              "jenis": BINS[CLASS_INFO[c]["bin"]]["jenis"]}
              for c in class_names]
     return render_template("index.html", items=items, bins=BINS.values())
 

@@ -4,7 +4,8 @@
   "recycle": "khusus",
   "bin": {
    "name": "Merah",
-   "desc": "limbah B3",
+   "jenis": "Sampah B3",
+   "desc": "mengandung bahan berbahaya dan beracun",
    "color": "#c62828"
   },
   "tip": "Jangan dibuang ke tempat sampah biasa. Kumpulkan dan bawa ke drop box baterai atau tempat limbah B3.",
@@ -15,7 +16,8 @@
   "recycle": "tidak",
   "bin": {
    "name": "Hijau",
-   "desc": "sampah mudah terurai",
+   "jenis": "Sampah Mudah Terurai",
+   "desc": "sisa makanan, daun, serasah",
    "color": "#2e7d32"
   },
   "tip": "Tidak didaur ulang, tapi bisa dijadikan kompos.",
@@ -26,7 +28,8 @@
   "recycle": "ya",
   "bin": {
    "name": "Biru",
-   "desc": "sampah daur ulang",
+   "jenis": "Sampah Daur Ulang",
+   "desc": "bisa dipakai lagi setelah diolah",
    "color": "#1565c0"
   },
   "tip": "Hati-hati jika pecah. Bungkus dulu sebelum dibuang.",
@@ -36,22 +39,24 @@
   "name": "Kardus",
   "recycle": "ya",
   "bin": {
-   "name": "Biru",
-   "desc": "sampah daur ulang",
-   "color": "#1565c0"
+   "name": "Kuning",
+   "jenis": "Sampah Guna Ulang",
+   "desc": "bisa dipakai lagi tanpa diolah",
+   "color": "#f9a825"
   },
   "tip": "Lipat supaya hemat tempat. Pastikan tidak basah.",
   "id": "cardboard"
  },
  {
   "name": "Pakaian",
-  "recycle": "tidak",
+  "recycle": "ya",
   "bin": {
-   "name": "Kuning",
-   "desc": "sampah guna ulang",
-   "color": "#f9a825"
+   "name": "Biru",
+   "jenis": "Sampah Daur Ulang",
+   "desc": "bisa dipakai lagi setelah diolah",
+   "color": "#1565c0"
   },
-  "tip": "Jika masih layak, donasikan atau pakai ulang.",
+  "tip": "Kain bisa didaur ulang. Jika masih layak, donasikan.",
   "id": "clothes"
  },
  {
@@ -59,7 +64,8 @@
   "recycle": "ya",
   "bin": {
    "name": "Biru",
-   "desc": "sampah daur ulang",
+   "jenis": "Sampah Daur Ulang",
+   "desc": "bisa dipakai lagi setelah diolah",
    "color": "#1565c0"
   },
   "tip": "Hati-hati jika pecah. Bungkus dulu sebelum dibuang.",
@@ -69,22 +75,24 @@
   "name": "Logam / Kaleng",
   "recycle": "ya",
   "bin": {
-   "name": "Biru",
-   "desc": "sampah daur ulang",
-   "color": "#1565c0"
+   "name": "Kuning",
+   "jenis": "Sampah Guna Ulang",
+   "desc": "bisa dipakai lagi tanpa diolah",
+   "color": "#f9a825"
   },
   "tip": "Bilas kaleng dulu supaya tidak bau.",
   "id": "metal"
  },
  {
-  "name": "Kemasan Multilayer",
-  "recycle": "tidak",
+  "name": "Kemasan Obat / Multilayer",
+  "recycle": "khusus",
   "bin": {
-   "name": "Abu-abu",
-   "desc": "sampah residu",
-   "color": "#616161"
+   "name": "Merah",
+   "jenis": "Sampah B3",
+   "desc": "mengandung bahan berbahaya dan beracun",
+   "color": "#c62828"
   },
-  "tip": "Bungkus obat, sachet, dan bungkus snack terbuat dari lapisan foil dan plastik yang menempel. Susah didaur ulang, jadi buang ke residu. Sisa obat jangan ikut dibuang, kumpulkan terpisah.",
+  "tip": "Kemasan obat-obatan termasuk sampah B3. Kumpulkan terpisah bersama sisa obatnya. Bungkus snack atau sachet biasa buang ke residu (abu-abu).",
   "id": "multilayer"
  },
  {
@@ -92,7 +100,8 @@
   "recycle": "ya",
   "bin": {
    "name": "Biru",
-   "desc": "sampah daur ulang",
+   "jenis": "Sampah Daur Ulang",
+   "desc": "bisa dipakai lagi setelah diolah",
    "color": "#1565c0"
   },
   "tip": "Pastikan kering dan tidak berminyak.",
@@ -103,7 +112,8 @@
   "recycle": "ya",
   "bin": {
    "name": "Biru",
-   "desc": "sampah daur ulang",
+   "jenis": "Sampah Daur Ulang",
+   "desc": "bisa dipakai lagi setelah diolah",
    "color": "#1565c0"
   },
   "tip": "Bilas dan keringkan dulu sebelum dibuang.",
@@ -114,7 +124,8 @@
   "recycle": "tidak",
   "bin": {
    "name": "Kuning",
-   "desc": "sampah guna ulang",
+   "jenis": "Sampah Guna Ulang",
+   "desc": "bisa dipakai lagi tanpa diolah",
    "color": "#f9a825"
   },
   "tip": "Jika masih layak, donasikan atau perbaiki.",
@@ -125,7 +136,8 @@
   "recycle": "tidak",
   "bin": {
    "name": "Abu-abu",
-   "desc": "sampah residu",
+   "jenis": "Sampah Lainnya (Residu)",
+   "desc": "tidak bisa dipakai lagi",
    "color": "#616161"
   },
   "tip": "Buang ke tempat sampah residu.",
@@ -136,7 +148,8 @@
   "recycle": "ya",
   "bin": {
    "name": "Biru",
-   "desc": "sampah daur ulang",
+   "jenis": "Sampah Daur Ulang",
+   "desc": "bisa dipakai lagi setelah diolah",
    "color": "#1565c0"
   },
   "tip": "Hati-hati jika pecah. Bungkus dulu sebelum dibuang.",
