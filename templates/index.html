@@ -35,7 +35,7 @@
       <p class="small muted">Taruh satu benda di dalam kotak, dengan latar polos dan cahaya cukup.</p>
     </section>
 
-    <section class="result card" id="result">
+    <section class="result card" id="result" aria-live="polite">
       <p class="muted center">Hasil akan muncul di sini.</p>
     </section>
   </main>
@@ -48,7 +48,13 @@
         <span class="dot" style="background: {{ it.bin_color }}"></span>
         <div>
           <b>{{ it.name }}</b>
-          <span class="small muted">{{ it.jenis }}</span>
+          <span class="small muted">
+            {% if it.recycle == 'ya' %}Bisa didaur ulang
+            {% elif it.recycle == 'guna' %}Bisa digunakan kembali
+            {% elif it.recycle == 'kompos' %}Bisa dijadikan kompos
+            {% elif it.recycle == 'khusus' %}Limbah B3 (tempat khusus)
+            {% else %}Tidak bisa didaur ulang{% endif %}
+          </span>
         </div>
       </div>
       {% endfor %}
@@ -58,7 +64,7 @@
     <div class="bins">
       {% for b in bins %}
       <div class="bin"><span class="dot" style="background: {{ b.color }}"></span>
-        <b>{{ b.jenis }}</b>&nbsp;<span class="muted">({{ b.name }}) {{ b.desc }}</span></div>
+        <b>{{ b.name }}</b>&nbsp;<span class="muted">{{ b.desc }}</span></div>
       {% endfor %}
     </div>
     <p class="small muted">Jenis sampah mengikuti Pasal 15 Permen PU No. 03/PRT/M/2013.</p>

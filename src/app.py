@@ -30,49 +30,60 @@ CROP = 0.6
 # Jika diisi, gambar terakhir yang ditebak disimpan di folder ini (untuk cek).
 DEBUG_DIR = os.environ.get("WCA_DEBUG_DIR")
 
-# Warna tempat sampah mengikuti Permen PU No. 03/PRT/M/2013
+# Lima jenis sampah mengikuti Pasal 15 ayat (1) huruf a-e Permen PU No. 03/PRT/M/2013.
+# Warna wadah adalah pilihan proyek ini: Pasal 17 ayat (2) hanya mewajibkan
+# wadah dibedakan bahan, bentuk, dan/atau warnanya, tanpa menetapkan warna tertentu.
 BINS = {
-    # 5 jenis sampah menurut Pasal 15 ayat (1) Permen PU No. 03/PRT/M/2013
-    "merah": {"name": "Merah", "jenis": "Sampah B3", "desc": "mengandung bahan berbahaya dan beracun", "color": "#c62828"},
-    "hijau": {"name": "Hijau", "jenis": "Sampah Mudah Terurai", "desc": "sisa makanan, daun, serasah", "color": "#2e7d32"},
-    "kuning": {"name": "Kuning", "jenis": "Sampah Guna Ulang", "desc": "bisa dipakai lagi tanpa diolah", "color": "#f9a825"},
-    "biru": {"name": "Biru", "jenis": "Sampah Daur Ulang", "desc": "bisa dipakai lagi setelah diolah", "color": "#1565c0"},
-    "abu": {"name": "Abu-abu", "jenis": "Sampah Lainnya (Residu)", "desc": "tidak bisa dipakai lagi", "color": "#616161"},
+    "merah": {"name": "Merah", "desc": "limbah B3", "color": "#c62828"},
+    "hijau": {"name": "Hijau", "desc": "sampah mudah terurai", "color": "#2e7d32"},
+    "kuning": {"name": "Kuning", "desc": "sampah guna ulang", "color": "#f9a825"},
+    "biru": {"name": "Biru", "desc": "sampah daur ulang", "color": "#1565c0"},
+    "abu": {"name": "Abu-abu", "desc": "sampah residu", "color": "#616161"},
 }
 
 # info tiap kelas model
-# recycle: "ya" = bisa didaur ulang, "khusus" = daur ulang di tempat khusus,
-#          "tidak" = tidak bisa didaur ulang
+# recycle:
+#   "ya"     = bisa didaur ulang, perlu diolah dulu (Pasal 15 ayat 5)
+#   "guna"   = bisa dipakai lagi tanpa diolah (Pasal 15 ayat 4)
+#   "kompos" = mudah terurai, bisa dikompos (Pasal 15 ayat 3)
+#   "khusus" = limbah B3, ke tempat khusus (Pasal 15 ayat 2)
+#   "tidak"  = residu (Pasal 15 ayat 6)
 CLASS_INFO = {
     "battery": {"name": "Baterai", "recycle": "khusus", "bin": "merah",
                 "tip": "Jangan dibuang ke tempat sampah biasa. Kumpulkan dan "
                        "bawa ke drop box baterai atau tempat limbah B3."},
-    "biological": {"name": "Sampah Organik", "recycle": "tidak", "bin": "hijau",
+    "biological": {"name": "Sampah Organik", "recycle": "kompos", "bin": "hijau",
                    "tip": "Tidak didaur ulang, tapi bisa dijadikan kompos."},
     "brown-glass": {"name": "Kaca Cokelat", "recycle": "ya", "bin": "biru",
-                    "tip": "Hati-hati jika pecah. Bungkus dulu sebelum dibuang."},
-    "cardboard": {"name": "Kardus", "recycle": "ya", "bin": "kuning",
+                    "tip": "Botol utuh bisa dipakai lagi. Kalau pecah, bungkus "
+                           "dulu sebelum dibuang."},
+    "cardboard": {"name": "Kardus", "recycle": "guna", "bin": "kuning",
                   "tip": "Lipat supaya hemat tempat. Pastikan tidak basah."},
     "clothes": {"name": "Pakaian", "recycle": "ya", "bin": "biru",
-                "tip": "Kain bisa didaur ulang. Jika masih layak, donasikan."},
+                "tip": "Jika masih layak pakai, donasikan atau pakai ulang."},
     "green-glass": {"name": "Kaca Hijau", "recycle": "ya", "bin": "biru",
-                    "tip": "Hati-hati jika pecah. Bungkus dulu sebelum dibuang."},
-    "metal": {"name": "Logam / Kaleng", "recycle": "ya", "bin": "kuning",
+                    "tip": "Botol utuh bisa dipakai lagi. Kalau pecah, bungkus "
+                           "dulu sebelum dibuang."},
+    "metal": {"name": "Logam / Kaleng", "recycle": "guna", "bin": "kuning",
               "tip": "Bilas kaleng dulu supaya tidak bau."},
-    "multilayer": {"name": "Kemasan Obat / Multilayer", "recycle": "khusus", "bin": "merah",
-                   "tip": "Kemasan obat-obatan termasuk sampah B3. Kumpulkan "
-                          "terpisah bersama sisa obatnya. Bungkus snack atau "
-                          "sachet biasa buang ke residu (abu-abu)."},
+    "multilayer": {"name": "Kemasan Multilayer", "recycle": "tidak", "bin": "abu",
+                   "tip": "Bungkus snack dan sachet terbuat dari lapisan foil "
+                          "dan plastik yang menempel, jadi buang ke residu. "
+                          "Kemasan obat dan sisa obat termasuk limbah B3: "
+                          "pisahkan dan bawa ke tempat limbah B3."},
     "paper": {"name": "Kertas", "recycle": "ya", "bin": "biru",
               "tip": "Pastikan kering dan tidak berminyak."},
     "plastic": {"name": "Plastik", "recycle": "ya", "bin": "biru",
                 "tip": "Bilas dan keringkan dulu sebelum dibuang."},
-    "shoes": {"name": "Sepatu", "recycle": "tidak", "bin": "kuning",
-              "tip": "Jika masih layak, donasikan atau perbaiki."},
+    "shoes": {"name": "Sepatu", "recycle": "guna", "bin": "kuning",
+              "tip": "Jika masih layak, donasikan atau perbaiki. Kalau sudah "
+                     "rusak, buang ke residu."},
     "trash": {"name": "Sampah Campur", "recycle": "tidak", "bin": "abu",
-              "tip": "Buang ke tempat sampah residu."},
+              "tip": "Pilah dulu bagian yang bisa dipisahkan. Sisanya buang "
+                     "ke tempat sampah residu."},
     "white-glass": {"name": "Kaca Bening", "recycle": "ya", "bin": "biru",
-                    "tip": "Hati-hati jika pecah. Bungkus dulu sebelum dibuang."},
+                    "tip": "Botol utuh bisa dipakai lagi. Kalau pecah, bungkus "
+                           "dulu sebelum dibuang."},
 }
 
 app = Flask(__name__, template_folder=str(ROOT / "templates"),
@@ -105,8 +116,7 @@ def predict(image):
 
 @app.route("/")
 def index():
-    items = [{**CLASS_INFO[c], "bin_color": BINS[CLASS_INFO[c]["bin"]]["color"],
-              "jenis": BINS[CLASS_INFO[c]["bin"]]["jenis"]}
+    items = [{**CLASS_INFO[c], "bin_color": BINS[CLASS_INFO[c]["bin"]]["color"]}
              for c in class_names]
     return render_template("index.html", items=items, bins=BINS.values())
 
