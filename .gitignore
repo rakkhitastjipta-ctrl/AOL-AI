@@ -231,3 +231,5 @@ models/waste_model_v*.keras
 models/class_names_v*.txt
 .vercel/
 .env
+
+.commandcode/

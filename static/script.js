@@ -105,8 +105,15 @@ function showResult(list) {
   for (const g of jenis.slice(0, 3)) {
     const p = Math.min(g.prob, 1);
     bars += `
-      <div class="row"><span>${g.jenis}</span><span>${Math.round(p * 100)}%</span></div>
-      <div class="bar"><div style="width:${p * 100}%;background:${g.color}"></div></div>`;
+      <div class="prob-row">
+        <div class="prob-header">
+          <span class="prob-label">${g.jenis}</span>
+          <span class="prob-value">${Math.round(p * 100)}%</span>
+        </div>
+        <div class="prob-bar-bg">
+          <div class="prob-bar-fill" style="width:${p * 100}%;background:${g.color}"></div>
+        </div>
+      </div>`;
   }
 
   const warn = best.prob < MIN_CONF
@@ -114,18 +121,29 @@ function showResult(list) {
     : "";
 
   resultBox.innerHTML = `
-    <h3>${best.jenis}</h3>
-    <p class="conf">${Math.round(Math.min(best.prob, 1) * 100)}% yakin</p>
-    ${warn}
-    <div class="binbox">
-      <div class="swatch" style="background:${best.color}"></div>
-      <div><b>Tempat sampah ${best.name}</b><br>
-        <span class="small muted">${best.desc}</span></div>
+    <div class="result-header">
+      <h3>${best.jenis}</h3>
+      <p class="conf">${Math.round(Math.min(best.prob, 1) * 100)}%</p>
+      <p class="conf-label">tingkat keyakinan</p>
     </div>
-    <p class="small muted">Terdeteksi sebagai: <b>${top.name}</b> (${Math.round(top.prob * 100)}%)</p>
-    <p class="tip">${top.tip}</p>
-    <p class="small muted">3 jenis teratas</p>
-    ${bars}`;
+    ${warn}
+    <div class="bin-display">
+      <div class="bin-header">
+        <div class="bin-swatch" style="background:${best.color}"></div>
+        <div class="bin-info">
+          <h4>Tempat sampah ${best.name}</h4>
+          <p>${best.desc}</p>
+        </div>
+      </div>
+    </div>
+    <div class="detected-item">
+      <p>Terdeteksi sebagai: <strong>${top.name}</strong> (${Math.round(top.prob * 100)}%)</p>
+    </div>
+    <div class="tip-box"><p>${top.tip}</p></div>
+    <div class="probabilities">
+      <h4>3 jenis teratas</h4>
+      ${bars}
+    </div>`;
 }
 
 btnStart.addEventListener("click", startCamera);

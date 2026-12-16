@@ -9,8 +9,8 @@
 <body>
   <header>
     <h1>Waste Classification AI</h1>
-    <p>Arahkan sampah ke kamera. Aplikasi akan menebak jenisnya, apakah bisa
-      didaur ulang, dan harus dibuang ke tempat sampah yang mana.</p>
+    <p>Arahkan sampah ke kamera. Aplikasi akan mengenali jenisnya, status daur ulang,
+      dan tempat sampah yang tepat secara langsung.</p>
   </header>
 
   <main>
@@ -32,7 +32,6 @@
           <input type="checkbox" id="mirror" checked> Mode cermin
         </label>
       </div>
-      <p class="small muted">Taruh satu benda di dalam kotak, dengan latar polos dan cahaya cukup.</p>
     </section>
 
     <section class="result card" id="result">
@@ -40,28 +39,39 @@
     </section>
   </main>
 
-  <section class="card info">
-    <h2>Jenis sampah yang dikenali</h2>
-    <div class="grid">
-      {% for it in items %}
-      <div class="item">
-        <span class="dot" style="background: {{ it.bin_color }}"></span>
-        <div>
-          <b>{{ it.name }}</b>
-          <span class="small muted">{{ it.jenis }}</span>
+  <section class="info">
+    <div class="info-grid">
+      <section class="info-card">
+        <h2>Jenis sampah yang dikenali</h2>
+        <div class="class-grid">
+          {% for it in items %}
+          <div class="class-item">
+            <span class="class-dot" style="background: {{ it.bin_color }}"></span>
+            <div>
+              <div class="class-name">{{ it.name }}</div>
+              <div class="class-type">{{ it.jenis }}</div>
+            </div>
+          </div>
+          {% endfor %}
         </div>
-      </div>
-      {% endfor %}
-    </div>
+      </section>
 
-    <h2>5 jenis sampah dan warna tempat sampahnya</h2>
-    <div class="bins">
-      {% for b in bins %}
-      <div class="bin"><span class="dot" style="background: {{ b.color }}"></span>
-        <b>{{ b.jenis }}</b>&nbsp;<span class="muted">({{ b.name }}) {{ b.desc }}</span></div>
-      {% endfor %}
+      <section class="info-card">
+        <h2>5 warna tempat sampah</h2>
+        <div class="bin-legend">
+          {% for b in bins %}
+          <div class="bin-item">
+            <span class="bin-dot" style="background: {{ b.color }}"></span>
+            <div class="bin-text">
+              <span class="bin-title">{{ b.jenis }} ({{ b.name }})</span>
+              <span class="bin-desc">{{ b.desc }}</span>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        <p class="small footer-note">Jenis sampah mengikuti Pasal 15 Permen PU No. 03/PRT/M/2013.</p>
+      </section>
     </div>
-    <p class="small muted">Jenis sampah mengikuti Pasal 15 Permen PU No. 03/PRT/M/2013.</p>
   </section>
 
   <footer>

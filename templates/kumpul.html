@@ -9,8 +9,7 @@
 <body>
   <header>
     <h1>Kumpulkan Foto Latih</h1>
-    <p>Foto benda dari banyak sudut, latar, dan cahaya. Satu klik = satu foto.
-      Setelah cukup, latih ulang model dengan <code>python src/train.py</code>.</p>
+    <p>Foto benda dari berbagai sudut, latar, dan pencahayaan. Satu klik menyimpan satu foto.</p>
   </header>
 
   <main>
@@ -20,26 +19,26 @@
         <div class="guide"></div>
       </div>
       <div class="controls">
-        <select id="folder" class="btn">
+        <select id="folder" class="btn" aria-label="Pilih kelas sampah">
           {% for f in folders %}
           <option value="{{ f }}" {% if f == 'multilayer' %}selected{% endif %}>{{ f }}</option>
           {% endfor %}
         </select>
         <button id="btn-shot" class="btn primary">Ambil Foto</button>
       </div>
-      <p id="status" class="small muted">Belum ada foto diambil.</p>
+      <p id="status" class="small photo-status">Belum ada foto diambil.</p>
     </section>
 
-    <section class="card">
-      <h2>Tips</h2>
-      <p class="tip">Ganti posisi benda setiap foto. Jangan ambil foto yang sama berkali-kali.</p>
-      <p class="tip">Untuk kelas multilayer: sachet kopi, sachet sampo, bungkus mi instan,
-        bungkus snack, bungkus permen, bungkus obat.</p>
-      <p class="tip">Pakai latar yang beda-beda: meja, lantai, tangan.</p>
-      <p><a href="/">Kembali ke halaman utama</a></p>
+    <section class="info-card tips-card">
+      <h2>Tips foto berkualitas</h2>
+      <div class="tip-box"><p>Ganti posisi benda setiap foto dan hindari mengambil foto yang sama berulang kali.</p></div>
+      <div class="tip-box"><p>Gunakan berbagai latar seperti meja, lantai, atau tangan agar model lebih mudah mengenali benda.</p></div>
+      <p class="small">Setelah foto cukup, latih ulang model dengan <code>python src/train.py</code>.</p>
+      <a class="btn back-link" href="/">Kembali ke halaman utama</a>
     </section>
   </main>
 
+  <footer>Data foto akan digunakan untuk meningkatkan kemampuan klasifikasi model.</footer>
   <canvas id="canvas" hidden></canvas>
   <script>
     const video = document.getElementById("video");
