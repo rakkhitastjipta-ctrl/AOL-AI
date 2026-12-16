@@ -17,11 +17,17 @@ const btnStart = document.getElementById("btn-start");
 const btnStop = document.getElementById("btn-stop");
 const mirror = document.getElementById("mirror");
 
+// Nilai "recycle" mengikuti Pasal 15 Permen PU No. 03/PRT/M/2013
 const RECYCLE_TEXT = {
   ya: "Bisa didaur ulang",
-  khusus: "Daur ulang khusus",
+  guna: "Bisa digunakan kembali",
+  kompos: "Bisa dijadikan kompos",
+  khusus: "Limbah B3 (tempat khusus)",
   tidak: "Tidak bisa didaur ulang",
 };
+
+// Urutan tempat sampah mengikuti Pasal 15 ayat (1) huruf a-e
+const BIN_ORDER = ["Merah", "Hijau", "Kuning", "Biru", "Abu-abu"];
 
 let model = null;
 let classes = [];
@@ -47,7 +53,9 @@ function showClassList() {
 
   const bins = {};
   for (const c of classes) bins[c.bin.name] = c.bin;
-  document.getElementById("bin-list").innerHTML = Object.values(bins).map((b) => `
+  document.getElementById("bin-list").innerHTML = Object.values(bins)
+    .sort((a, b) => BIN_ORDER.indexOf(a.name) - BIN_ORDER.indexOf(b.name))
+    .map((b) => `
     <div class="bin"><span class="dot" style="background:${b.color}"></span>
       <b>${b.name}</b>&nbsp;<span class="muted">${b.desc}</span></div>`).join("");
 }

@@ -125,6 +125,8 @@ video.mirror { transform: scaleX(-1); }
 .tag.ya { background: #e3f2e5; color: #1b5e20; }
 .tag.khusus { background: #fff3e0; color: #b45309; }
 .tag.tidak { background: #f3f4f6; color: #4b5563; }
+.tag.guna   { background: #fef3c7; color: #92400e; }
+.tag.kompos { background: #dcfce7; color: #166534; }
 
 .binbox {
   display: flex; align-items: center; gap: 10px;

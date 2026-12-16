@@ -36,7 +36,7 @@
         Gambar diproses di perangkat kamu dan tidak dikirim ke server.</p>
     </section>
 
-    <section class="result card" id="result">
+    <section class="result card" id="result" aria-live="polite">
       <p class="muted center">Hasil akan muncul di sini.</p>
     </section>
   </main>
@@ -45,20 +45,22 @@
     <h2>Jenis sampah yang dikenali</h2>
     <div class="grid" id="class-grid"></div>
 
-    <h2>Arti warna tempat sampah</h2>
+    <h2>5 jenis sampah dan warna tempat sampahnya</h2>
     <div class="bins" id="bin-list"></div>
-    <p class="small muted">Warna mengikuti Permen PU No. 03/PRT/M/2013.</p>
+    <p class="small muted">Jenis sampah mengikuti Pasal 15 Permen PU No. 03/PRT/M/2013.</p>
   </section>
 
   <footer>
     Proyek AoL COMP6056001 Artificial Intelligence &middot; SDG 11 &amp; 13
-    &middot; Model MobileNetV2, 13 jenis, akurasi uji 93,35%
+    &middot; Model MobileNetV2, 13 jenis, akurasi uji 93,31%
   </footer>
 
-  <canvas id="canvas" width="224" height="224" hidden></canvas>
-  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-core@4.22.0/dist/tf-core.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-cpu@4.22.0/dist/tf-backend-cpu.min.js"></script>
+  <canvas id="canvas" hidden></canvas>
+
+  <!-- Penting: kalau file lamamu memakai versi lain untuk dua tag di bawah,
+       pakai versi lamamu, jangan versi ini. -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.11.0/dist/tf.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-tflite@0.0.1-alpha.10/dist/tf-tflite.min.js"></script>
-  <script src="app.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>

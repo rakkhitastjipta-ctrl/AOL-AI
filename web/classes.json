@@ -12,7 +12,7 @@
  },
  {
   "name": "Sampah Organik",
-  "recycle": "tidak",
+  "recycle": "kompos",
   "bin": {
    "name": "Hijau",
    "desc": "sampah mudah terurai",
@@ -34,22 +34,22 @@
  },
  {
   "name": "Kardus",
-  "recycle": "ya",
+  "recycle": "guna",
   "bin": {
-   "name": "Biru",
+   "name": "Kuning",
    "desc": "sampah daur ulang",
-   "color": "#1565c0"
+   "color": "#f9a825"
   },
   "tip": "Lipat supaya hemat tempat. Pastikan tidak basah.",
   "id": "cardboard"
  },
  {
   "name": "Pakaian",
-  "recycle": "tidak",
+  "recycle": "ya",
   "bin": {
-   "name": "Kuning",
-   "desc": "sampah guna ulang",
-   "color": "#f9a825"
+   "name": "Biru",
+   "desc": "sampah daur ulang",
+   "color": "#1565c0"
   },
   "tip": "Jika masih layak, donasikan atau pakai ulang.",
   "id": "clothes"
@@ -67,11 +67,11 @@
  },
  {
   "name": "Logam / Kaleng",
-  "recycle": "ya",
+  "recycle": "guna",
   "bin": {
-   "name": "Biru",
-   "desc": "sampah daur ulang",
-   "color": "#1565c0"
+   "name": "Kuning",
+   "desc": "sampah guna ulang",
+   "color": "#f9a825"
   },
   "tip": "Bilas kaleng dulu supaya tidak bau.",
   "id": "metal"
@@ -84,7 +84,7 @@
    "desc": "sampah residu",
    "color": "#616161"
   },
-  "tip": "Bungkus obat, sachet, dan bungkus snack terbuat dari lapisan foil dan plastik yang menempel. Susah didaur ulang, jadi buang ke residu. Sisa obat jangan ikut dibuang, kumpulkan terpisah.",
+  "tip": "Bungkus snack dan sachet terbuat dari lapisan foil dan plastik yang menempel, jadi buang ke residu. Kemasan obat dan sisa obat termasuk limbah B3: pisahkan dan bawa ke tempat limbah B3.",
   "id": "multilayer"
  },
  {
@@ -111,13 +111,13 @@
  },
  {
   "name": "Sepatu",
-  "recycle": "tidak",
+  "recycle": "guna",
   "bin": {
    "name": "Kuning",
    "desc": "sampah guna ulang",
    "color": "#f9a825"
   },
-  "tip": "Jika masih layak, donasikan atau perbaiki.",
+  "tip": "Jika masih layak, donasikan atau perbaiki. Kalau sudah tidak layak pakai buang ke residu",
   "id": "shoes"
  },
  {
@@ -128,7 +128,7 @@
    "desc": "sampah residu",
    "color": "#616161"
   },
-  "tip": "Buang ke tempat sampah residu.",
+  "tip": "Pilah dulu bagian yang bisa dipisahkan. Sisanya buang ke tempat sampah residu.",
   "id": "trash"
  },
  {
