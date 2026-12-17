@@ -70,13 +70,22 @@ Dataset:
   600 foto dunia nyata (majalah, koran, kertas HVS, masing-masing 200) untuk
   kelas "paper" di versi 5. Di versi 5, potongan kertas TACO juga dibuat ulang
   dengan tambahan kantong kertas dan kertas bungkus (130 potongan, mengganti
-  112 potongan lama).
+  112 potongan lama). Di versi 6 ditambah lagi 2.240 foto dunia nyata dari
+  dataset ini: kaleng dan aerosol ke "metal", kardus ke "paper", sisa makanan,
+  ampas kopi, kulit telur, dan kantong teh ke "biological", berbagai plastik ke
+  "plastic", dan styrofoam ke "trash".
+- RealWaste dari Kaggle [12], foto sampah asli dari tempat pembuangan. Dipakai
+  di versi 6: kardus dan kertas ke "paper" (600), sisa makanan dan daun ke
+  "biological" (500), logam (400), plastik (400), dan sampah campur ke
+  "trash" (400).
 
 - Jumlah kategori versi 3 sampai 5: 13 (battery, biological, brown-glass,
   cardboard, clothes, green-glass, metal, multilayer, paper, plastic, shoes,
   trash, white-glass)
-- Total foto versi 5: 17.776 (80% latih, 20% uji)
-- Model: transfer learning MobileNetV2, dilatih lima kali:
+- Versi 6: 12 kategori, karena cardboard dan paper digabung menjadi satu kelas
+  "paper" (kertas dan kardus). Keduanya bahan yang sama dan sering tertukar.
+- Total foto versi 5: 17.776, versi 6: 21.856 (80% latih, 20% uji)
+- Model: transfer learning MobileNetV2, dilatih enam kali:
 
 | | Versi 1 | Versi 2 | Versi 3 | Versi 4 | Versi 5 |
 |---|---|---|---|---|---|
@@ -104,6 +113,44 @@ Dataset:
   kertas kecil seperti bungkus lada atau gula, jadi kasus itu belum tentu
   sudah benar.
 
+Versi 6 (12 kelas, + 4.080 foto dunia nyata dari [10] dan [12]):
+
+| Kelas | Akurasi uji versi 6 |
+|---|---|
+| Baterai | 95,2% |
+| Organik | 91,7% |
+| Kaca cokelat | 88,5% |
+| Pakaian | 98,9% |
+| Kaca hijau | 95,3% |
+| Logam | 81,2% |
+| Kemasan multilayer | 89,2% |
+| Kertas / kardus | 90,4% |
+| Plastik | 72,9% |
+| Sepatu | 99,0% |
+| Sampah campur | 83,6% |
+| Kaca bening | 91,5% |
+| **Total (4.371 foto)** | **90,57%** |
+
+- Akurasi total versi 6 lebih rendah dari versi 5, tapi data ujinya juga
+  berbeda. Sekitar 800 foto uji versi 6 berasal dari tempat sampah asli,
+  dengan latar ramai dan benda kotor.
+- Untuk perbandingan yang adil, kami menyisihkan 1.080 foto dari [10] dan
+  [12] yang tidak dipakai latihan oleh kedua model. Tebakan "cardboard" dari
+  versi 5 dihitung sebagai "paper".
+
+| Kelas (foto dunia nyata) | Versi 5 | Versi 6 |
+|---|---|---|
+| Organik | 37,1% | 83,3% |
+| Logam | 67,5% | 81,0% |
+| Kertas / kardus | 71,9% | 93,1% |
+| Plastik | 40,8% | 66,9% |
+| Sampah campur | 5,8% | 68,3% |
+| **Total (1.080 foto)** | **45,6%** | **77,2%** |
+
+- Versi 5 sangat lemah pada foto dunia nyata, terutama sampah campur.
+  Versi 6 jauh lebih baik, tapi plastik masih paling lemah. Plastik paling
+  sering ditebak kertas (32 foto) dan logam (29 foto).
+
 - Akurasi versi 4 terlihat turun, tapi data ujinya juga berbeda. Versi 4
   diuji dengan foto TACO yang lebih sulit: bendanya kusut, kotor, dan
   latarnya ramai. Angka versi 4 lebih dekat dengan kondisi nyata.
@@ -127,28 +174,28 @@ Dataset:
 Pengelompokan ke 5 jenis sampah:
 
 Hasil di aplikasi mengikuti Pasal 15 Permen PU No. 03/PRT/M/2013 [11], yang
-membagi sampah menjadi paling sedikit 5 jenis. Model tetap mengenali 13 benda,
+membagi sampah menjadi paling sedikit 5 jenis. Model versi 6 mengenali 12 benda,
 lalu aplikasi menjumlahkan peluang benda-benda dalam satu jenis.
 
-| Jenis (Pasal 15) | Warna wadah | Kelas model | Akurasi uji |
+| Jenis (Pasal 15) | Warna wadah | Kelas model | Akurasi uji versi 6 |
 |---|---|---|---|
-| Sampah B3 | merah | baterai, kemasan obat/multilayer | 91,3% (333 foto) |
-| Sampah mudah terurai | hijau | organik | 98,1% (206 foto) |
-| Sampah guna ulang | kuning | kardus, logam/kaleng, sepatu | 91,3% (794 foto) |
-| Sampah daur ulang | biru | kertas, plastik, kaca (3 warna), pakaian | 97,3% (2.090 foto) |
-| Sampah lainnya (residu) | abu-abu | sampah campur | 95,5% (132 foto) |
-| **Total** | | | **95,39% (3.555 foto)** |
+| Sampah B3 | merah | baterai, kemasan obat/multilayer | 92,1% (315 foto) |
+| Sampah mudah terurai | hijau | organik | 91,2% (351 foto) |
+| Sampah guna ulang | kuning | logam/kaleng, sepatu | 90,8% (791 foto) |
+| Sampah daur ulang | biru | kertas/kardus, plastik, kaca (3 warna), pakaian | 95,2% (2.633 foto) |
+| Sampah lainnya (residu) | abu-abu | sampah campur | 82,9% (281 foto) |
+| **Total** | | | **93,07% (4.371 foto)** |
 
 - Dasar pembagian: ayat (2) menyebut kemasan obat-obatan sebagai B3, ayat (4)
   menyebut kardus, botol minuman, dan kaleng sebagai guna ulang, dan ayat (5)
   menyebut sisa kain, plastik, kertas, dan kaca sebagai daur ulang. Sepatu
   tidak disebut, jadi kami masukkan ke guna ulang karena bisa dipakai lagi
   tanpa diolah.
+- Di versi 6 kardus digabung dengan kertas, jadi kardus ikut masuk daur ulang
+  (ayat 5, kertas). Di versi 5 kardus masuk guna ulang.
 - Kelas multilayer juga berisi bungkus snack dari TACO, yang seharusnya masuk
   residu. Karena satu kelas hanya bisa masuk satu jenis, kelas ini dimasukkan
   ke B3 karena sebagian besar fotonya bungkus obat (516 dari 796 foto).
-- Kesalahan terbanyak: guna ulang ditebak daur ulang (56 foto), B3 ditebak
-  daur ulang (25 foto), dan daur ulang ditebak guna ulang (24 foto).
 - Warna wadah: [CEK — PDF Permen PU yang kami pakai tidak memuat lampiran
   warna wadah. Pastikan warna di tabel sesuai lampiran peraturan.]
 
@@ -212,6 +259,11 @@ https://www.kaggle.com/datasets/alistairking/recyclable-and-household-waste-clas
 Indonesia Nomor 03/PRT/M/2013 tentang Penyelenggaraan Prasarana dan Sarana
 Persampahan dalam Penanganan Sampah Rumah Tangga dan Sampah Sejenis Sampah
 Rumah Tangga," Berita Negara RI Tahun 2013 Nomor 470, 2013.
+
+[12] S. Single, S. Iranmanesh, and R. Raad, "RealWaste: A Novel Real-Life Data
+Set for Landfill Waste Classification Using Deep Learning," Information,
+vol. 14, no. 12, p. 633, 2023. https://doi.org/10.3390/info14120633
+(dataset: https://www.kaggle.com/datasets/joebeachcapital/realwaste)
 
 > Semua sitasi di atas adalah sumber nyata. Periksa ulang tiap tautan dan
 > sesuaikan gaya penulisan (APA/IEEE) dengan ketentuan dosen.

@@ -36,18 +36,6 @@
   "id": "brown-glass"
  },
  {
-  "name": "Kardus",
-  "recycle": "ya",
-  "bin": {
-   "name": "Kuning",
-   "jenis": "Sampah Guna Ulang",
-   "desc": "bisa dipakai lagi tanpa diolah",
-   "color": "#f9a825"
-  },
-  "tip": "Lipat supaya hemat tempat. Pastikan tidak basah.",
-  "id": "cardboard"
- },
- {
   "name": "Pakaian",
   "recycle": "ya",
   "bin": {
@@ -96,7 +84,7 @@
   "id": "multilayer"
  },
  {
-  "name": "Kertas",
+  "name": "Kertas / Kardus",
   "recycle": "ya",
   "bin": {
    "name": "Biru",
@@ -104,7 +92,7 @@
    "desc": "bisa dipakai lagi setelah diolah",
    "color": "#1565c0"
   },
-  "tip": "Pastikan kering dan tidak berminyak.",
+  "tip": "Pastikan kering dan tidak berminyak. Kardus dilipat supaya hemat tempat.",
   "id": "paper"
  },
  {
