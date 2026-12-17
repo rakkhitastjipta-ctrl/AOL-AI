@@ -42,8 +42,8 @@ pip install -r requirements.txt
 python src/app.py
 ```
 
-3. Buka http://127.0.0.1:5000, klik "Mulai Kamera", lalu arahkan sampah ke
-   kotak di tengah layar.
+3. Buka alamat yang muncul di terminal, klik "Mulai Kamera", lalu arahkan
+   sampah ke kotak di tengah layar.
 
 Model sudah ada di folder `models/`, jadi aplikasi bisa langsung dipakai tanpa
 melatih ulang.
@@ -79,7 +79,4 @@ Model lama otomatis disimpan sebagai `models/waste_model_v<nomor>.keras`.
 - TACO: Trash Annotations in Context
 - Recyclable and Household Waste Classification, Kaggle (alistairking)
 - RealWaste, Kaggle (joebeachcapital)
-
-## Anggota kelompok
-
-[ISI NAMA DAN NIM ANGGOTA]
+- Garbage Dataset V2, Kaggle (sumn2u)
