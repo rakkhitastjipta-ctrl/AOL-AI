@@ -79,4 +79,3 @@ Model lama otomatis disimpan sebagai `models/waste_model_v<nomor>.keras`.
 - TACO: Trash Annotations in Context
 - Recyclable and Household Waste Classification, Kaggle (alistairking)
 - RealWaste, Kaggle (joebeachcapital)
-- Garbage Dataset V2, Kaggle (sumn2u)
