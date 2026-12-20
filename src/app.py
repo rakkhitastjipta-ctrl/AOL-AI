@@ -108,6 +108,7 @@ def index():
     items = [{**CLASS_INFO[c], "bin_color": BINS[CLASS_INFO[c]["bin"]]["color"],
               "jenis": BINS[CLASS_INFO[c]["bin"]]["jenis"]}
              for c in class_names]
+    items.sort(key=lambda item: list(BINS).index(item["bin"]))
     return render_template("index.html", items=items, bins=BINS.values())
 
 

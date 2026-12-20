@@ -40,12 +40,15 @@ async function init() {
 }
 
 function showClassList() {
-  document.getElementById("class-grid").innerHTML = classes.map((c) => `
+  const order = ["Merah", "Hijau", "Kuning", "Biru", "Abu-abu"];
+  const sortedClasses = [...classes].sort(
+    (a, b) => order.indexOf(a.bin.name) - order.indexOf(b.bin.name)
+  );
+  document.getElementById("class-grid").innerHTML = sortedClasses.map((c) => `
     <div class="class-item"><span class="class-dot" style="background:${c.bin.color}"></span>
       <div><div class="class-name">${c.name}</div><div class="class-type">${c.bin.jenis}</div></div>
     </div>`).join("");
 
-  const order = ["Merah", "Hijau", "Kuning", "Biru", "Abu-abu"];
   const bins = {};
   for (const c of classes) bins[c.bin.name] = c.bin;
   document.getElementById("bin-list").innerHTML = order.filter((n) => bins[n]).map((n) => bins[n]).map((b) => `
