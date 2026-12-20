@@ -21,7 +21,8 @@
    - Tampilkan aplikasi: unggah foto, lihat hasil tebakan
 
 7. **Hasil**
-   - Akurasi data uji: v1 92,68% -> v2 94,68% -> v3 94,45% (13 kelas) -> v4 93,35% (+ foto TACO, data uji lebih sulit) -> v5 93,31% (+ 730 foto kertas dunia nyata)
+   - Akurasi data uji: v1 92,68% -> v2 94,68% -> v3 94,45% (13 kelas) -> v4 93,35% (+ foto TACO, data uji lebih sulit) -> v5 93,31% (+ 730 foto kertas dunia nyata) -> v6 90,57% (12 kelas, kertas dan kardus digabung, + 4.080 foto dunia nyata)
+   - Uji 1.080 foto dunia nyata yang belum pernah dilihat: v5 45,6% -> v6 77,2%
    - Uji 150 foto kertas dunia nyata yang belum pernah dilihat: v4 66,7% -> v5 96,0%
    - Kelas baru: Kemasan Multilayer (bungkus obat), karena bungkus paracetamol dulu ditebak kertas
 

@@ -51,8 +51,6 @@ CLASS_INFO = {
                    "tip": "Tidak didaur ulang, tapi bisa dijadikan kompos."},
     "brown-glass": {"name": "Kaca Cokelat", "recycle": "ya", "bin": "biru",
                     "tip": "Hati-hati jika pecah. Bungkus dulu sebelum dibuang."},
-    "cardboard": {"name": "Kardus", "recycle": "ya", "bin": "kuning",
-                  "tip": "Lipat supaya hemat tempat. Pastikan tidak basah."},
     "clothes": {"name": "Pakaian", "recycle": "ya", "bin": "biru",
                 "tip": "Kain bisa didaur ulang. Jika masih layak, donasikan."},
     "green-glass": {"name": "Kaca Hijau", "recycle": "ya", "bin": "biru",
@@ -63,8 +61,9 @@ CLASS_INFO = {
                    "tip": "Kemasan obat-obatan termasuk sampah B3. Kumpulkan "
                           "terpisah bersama sisa obatnya. Bungkus snack atau "
                           "sachet biasa buang ke residu (abu-abu)."},
-    "paper": {"name": "Kertas", "recycle": "ya", "bin": "biru",
-              "tip": "Pastikan kering dan tidak berminyak."},
+    "paper": {"name": "Kertas / Kardus", "recycle": "ya", "bin": "biru",
+              "tip": "Pastikan kering dan tidak berminyak. Kardus dilipat "
+                     "supaya hemat tempat."},
     "plastic": {"name": "Plastik", "recycle": "ya", "bin": "biru",
                 "tip": "Bilas dan keringkan dulu sebelum dibuang."},
     "shoes": {"name": "Sepatu", "recycle": "tidak", "bin": "kuning",

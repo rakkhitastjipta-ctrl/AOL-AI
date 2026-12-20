@@ -1,7 +1,6 @@
 battery
 biological
 brown-glass
-cardboard
 clothes
 green-glass
 metal
