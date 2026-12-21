@@ -60,6 +60,18 @@
   "id": "green-glass"
  },
  {
+  "name": "Kemasan Obat",
+  "recycle": "khusus",
+  "bin": {
+   "name": "Merah",
+   "jenis": "Sampah B3",
+   "desc": "mengandung bahan berbahaya dan beracun",
+   "color": "#c62828"
+  },
+  "tip": "Kemasan obat-obatan termasuk sampah B3. Kumpulkan terpisah bersama sisa obatnya.",
+  "id": "medicine"
+ },
+ {
   "name": "Logam / Kaleng",
   "recycle": "ya",
   "bin": {
@@ -72,15 +84,15 @@
   "id": "metal"
  },
  {
-  "name": "Kemasan Obat / Multilayer",
-  "recycle": "khusus",
+  "name": "Kemasan Multilayer",
+  "recycle": "tidak",
   "bin": {
-   "name": "Merah",
-   "jenis": "Sampah B3",
-   "desc": "mengandung bahan berbahaya dan beracun",
-   "color": "#c62828"
+   "name": "Abu-abu",
+   "jenis": "Sampah Lainnya (Residu)",
+   "desc": "tidak bisa dipakai lagi",
+   "color": "#616161"
   },
-  "tip": "Kemasan obat-obatan termasuk sampah B3. Kumpulkan terpisah bersama sisa obatnya. Bungkus snack atau sachet biasa buang ke residu (abu-abu).",
+  "tip": "Bungkus snack dan sachet terbuat dari lapisan plastik dan foil yang menempel, jadi susah didaur ulang.",
   "id": "multilayer"
  },
  {

@@ -30,7 +30,7 @@ CROP = 0.6
 # Jika diisi, gambar terakhir yang ditebak disimpan di folder ini (untuk cek).
 DEBUG_DIR = os.environ.get("WCA_DEBUG_DIR")
 
-# Warna tempat sampah mengikuti Permen PU No. 03/PRT/M/2013
+# Warna tempat sampah mengikuti praktik umum (tidak diatur di Pasal 15)
 BINS = {
     # 5 jenis sampah menurut Pasal 15 ayat (1) Permen PU No. 03/PRT/M/2013
     "merah": {"name": "Merah", "jenis": "Sampah B3", "desc": "mengandung bahan berbahaya dan beracun", "color": "#c62828"},
@@ -57,10 +57,12 @@ CLASS_INFO = {
                     "tip": "Hati-hati jika pecah. Bungkus dulu sebelum dibuang."},
     "metal": {"name": "Logam / Kaleng", "recycle": "ya", "bin": "kuning",
               "tip": "Bilas kaleng dulu supaya tidak bau."},
-    "multilayer": {"name": "Kemasan Obat / Multilayer", "recycle": "khusus", "bin": "merah",
-                   "tip": "Kemasan obat-obatan termasuk sampah B3. Kumpulkan "
-                          "terpisah bersama sisa obatnya. Bungkus snack atau "
-                          "sachet biasa buang ke residu (abu-abu)."},
+    "medicine": {"name": "Kemasan Obat", "recycle": "khusus", "bin": "merah",
+                 "tip": "Kemasan obat-obatan termasuk sampah B3. Kumpulkan "
+                        "terpisah bersama sisa obatnya."},
+    "multilayer": {"name": "Kemasan Multilayer", "recycle": "tidak", "bin": "abu",
+                   "tip": "Bungkus snack dan sachet terbuat dari lapisan plastik "
+                          "dan foil yang menempel, jadi susah didaur ulang."},
     "paper": {"name": "Kertas / Kardus", "recycle": "ya", "bin": "biru",
               "tip": "Pastikan kering dan tidak berminyak. Kardus dilipat "
                      "supaya hemat tempat."},
