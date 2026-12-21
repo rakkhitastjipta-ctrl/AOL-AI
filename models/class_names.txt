@@ -3,6 +3,7 @@ biological
 brown-glass
 clothes
 green-glass
+medicine
 metal
 multilayer
 paper

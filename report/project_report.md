@@ -174,30 +174,44 @@ Versi 6 (12 kelas, + 4.080 foto dunia nyata dari [10] dan [12]):
 Pengelompokan ke 5 jenis sampah:
 
 Hasil di aplikasi mengikuti Pasal 15 Permen PU No. 03/PRT/M/2013 [11], yang
-membagi sampah menjadi paling sedikit 5 jenis. Model versi 6 mengenali 12 benda,
+membagi sampah menjadi paling sedikit 5 jenis. Model versi 8 mengenali 13 benda,
 lalu aplikasi menjumlahkan peluang benda-benda dalam satu jenis.
 
-| Jenis (Pasal 15) | Warna wadah | Kelas model | Akurasi uji versi 6 |
+| Jenis (Pasal 15) | Warna wadah | Kelas model | Akurasi uji versi 8 |
 |---|---|---|---|
-| Sampah B3 | merah | baterai, kemasan obat/multilayer | 92,1% (315 foto) |
-| Sampah mudah terurai | hijau | organik | 91,2% (351 foto) |
-| Sampah guna ulang | kuning | logam/kaleng, sepatu | 90,8% (791 foto) |
-| Sampah daur ulang | biru | kertas/kardus, plastik, kaca (3 warna), pakaian | 95,2% (2.633 foto) |
-| Sampah lainnya (residu) | abu-abu | sampah campur | 82,9% (281 foto) |
-| **Total** | | | **93,07% (4.371 foto)** |
+| Sampah B3 | merah | baterai, kemasan obat | 96,4% (280 foto) |
+| Sampah mudah terurai | hijau | organik | 92,6% (351 foto) |
+| Sampah guna ulang | kuning | logam/kaleng, sepatu | 92,6% (773 foto) |
+| Sampah daur ulang | biru | kertas/kardus, plastik, kaca (3 warna), pakaian | 94,3% (2.633 foto) |
+| Sampah lainnya (residu) | abu-abu | sampah campur, kemasan multilayer | 79,0% (334 foto) |
+| **Total** | | | **92,86% (4.371 foto)** |
+
+Versi 8 memakai data yang sama dengan versi 6. Bedanya hanya kelas multilayer
+yang dipecah menjadi "medicine" (kemasan obat) dan "multilayer". Akurasi 13
+kelas versi 8 adalah 90,67% (versi 6: 90,57%). Kemasan obat benar 100,0%
+(113 foto), kemasan multilayer benar 66,0% (53 foto). Kemasan multilayer masih
+lemah karena fotonya hanya 277. Versi 7 (dengan tambahan foto dari dua dataset
+Kaggle lain) tidak dipakai karena hasilnya lebih rendah dari versi 6.
 
 - Dasar pembagian: ayat (2) menyebut kemasan obat-obatan sebagai B3, ayat (4)
   menyebut kardus, botol minuman, dan kaleng sebagai guna ulang, dan ayat (5)
   menyebut sisa kain, plastik, kertas, dan kaca sebagai daur ulang. Sepatu
   tidak disebut, jadi kami masukkan ke guna ulang karena bisa dipakai lagi
   tanpa diolah.
-- Di versi 6 kardus digabung dengan kertas, jadi kardus ikut masuk daur ulang
-  (ayat 5, kertas). Di versi 5 kardus masuk guna ulang.
-- Kelas multilayer juga berisi bungkus snack dari TACO, yang seharusnya masuk
-  residu. Karena satu kelas hanya bisa masuk satu jenis, kelas ini dimasukkan
-  ke B3 karena sebagian besar fotonya bungkus obat (516 dari 796 foto).
-- Warna wadah: [CEK — PDF Permen PU yang kami pakai tidak memuat lampiran
-  warna wadah. Pastikan warna di tabel sesuai lampiran peraturan.]
+- Kertas dan kardus dijadikan satu kelas dan dimasukkan ke sampah daur ulang.
+  Ayat (4) menyebut "kertas kardus" sebagai contoh guna ulang, tapi kami
+  memilih daur ulang karena tiga alasan. Pertama, kardus juga terbuat dari
+  kertas, dan ayat (5) menyebut kertas sebagai sampah daur ulang. Kedua, di
+  versi 5 model sering tertukar antara kardus dan kertas. Ketiga, kardus bekas
+  di Indonesia umumnya dijual ke pengepul untuk didaur ulang, bukan dipakai
+  lagi apa adanya.
+- Mulai versi 8, kemasan obat dan kemasan multilayer dipisah menjadi dua
+  kelas. Kemasan obat (519 foto) tetap masuk B3 sesuai ayat (2). Kemasan
+  multilayer (277 foto bungkus snack dan bungkus plastik dari TACO) masuk
+  residu, karena lapisan plastik dan foil yang menempel membuatnya susah
+  didaur ulang.
+- Warna wadah tidak diatur di Pasal 15. Warna di aplikasi mengikuti praktik
+  umum di Indonesia.
 
 Angka di atas adalah hasil latihan nyata pada [TANGGAL LATIHAN]. Silakan latih
 ulang jika dataset diubah.
