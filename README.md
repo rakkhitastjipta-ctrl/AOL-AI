@@ -10,8 +10,9 @@ tempat sampahnya.
 Versi online: https://aol-ai-web.vercel.app
 
 Model yang dipakai adalah MobileNetV2 (transfer learning) dan dilatih untuk
-12 kelas: battery, biological, brown-glass, clothes, green-glass, metal,
-multilayer, paper (kertas dan kardus), plastic, shoes, trash, white-glass.
+13 kelas: battery, biological, brown-glass, clothes, green-glass, medicine
+(kemasan obat), metal, multilayer (bungkus snack), paper (kertas dan kardus),
+plastic, shoes, trash, white-glass.
 
 ## Struktur folder
 
@@ -79,3 +80,5 @@ Model lama otomatis disimpan sebagai `models/waste_model_v<nomor>.keras`.
 - TACO: Trash Annotations in Context
 - Recyclable and Household Waste Classification, Kaggle (alistairking)
 - RealWaste, Kaggle (joebeachcapital)
+- Biscuit Wrappers Dataset, Kaggle (iamsouravbanerjee), lisensi CC BY-NC 4.0
+- Arduino Nicla Lays Maza Classification, Kaggle (anasaldadi)

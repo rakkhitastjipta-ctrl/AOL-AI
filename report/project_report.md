@@ -174,17 +174,35 @@ Versi 6 (12 kelas, + 4.080 foto dunia nyata dari [10] dan [12]):
 Pengelompokan ke 5 jenis sampah:
 
 Hasil di aplikasi mengikuti Pasal 15 Permen PU No. 03/PRT/M/2013 [11], yang
-membagi sampah menjadi paling sedikit 5 jenis. Model versi 8 mengenali 13 benda,
+membagi sampah menjadi paling sedikit 5 jenis. Model versi 9 mengenali 13 benda,
 lalu aplikasi menjumlahkan peluang benda-benda dalam satu jenis.
 
-| Jenis (Pasal 15) | Warna wadah | Kelas model | Akurasi uji versi 8 |
+| Jenis (Pasal 15) | Warna wadah | Kelas model | Akurasi uji versi 9 |
 |---|---|---|---|
-| Sampah B3 | merah | baterai, kemasan obat | 96,4% (280 foto) |
-| Sampah mudah terurai | hijau | organik | 92,6% (351 foto) |
-| Sampah guna ulang | kuning | logam/kaleng, sepatu | 92,6% (773 foto) |
-| Sampah daur ulang | biru | kertas/kardus, plastik, kaca (3 warna), pakaian | 94,3% (2.633 foto) |
-| Sampah lainnya (residu) | abu-abu | sampah campur, kemasan multilayer | 79,0% (334 foto) |
-| **Total** | | | **92,86% (4.371 foto)** |
+| Sampah B3 | merah | baterai, kemasan obat | 99,3% (280 foto) |
+| Sampah mudah terurai | hijau | organik | 90,6% (351 foto) |
+| Sampah guna ulang | kuning | logam/kaleng, sepatu | 91,1% (777 foto) |
+| Sampah daur ulang | biru | kertas/kardus, plastik, kaca (3 warna), pakaian | 94,4% (2.670 foto) |
+| Sampah lainnya (residu) | abu-abu | sampah campur, kemasan multilayer | 84,7% (518 foto) |
+| **Total** | | | **92,78% (4.596 foto)** |
+
+Versi 9 menambah 1.126 foto bungkus snack ke kelas multilayer: 1.010 foto
+bungkus biskuit dari Biscuit Wrappers Dataset [13] (10 foto dari tiap 101
+merek) dan 116 foto bungkus keripik Lays [14]. Hasilnya dibandingkan dengan
+versi 8:
+
+| Uji | Versi 8 | Versi 9 |
+|---|---|---|
+| 328 foto bungkus yang tidak dipakai latihan | 4,6% | 97,3% |
+| Kemasan multilayer di data uji | 20,6% | 86,1% |
+| Akurasi 13 kelas di data uji | 88,29% | 90,45% |
+
+- Versi 8 hampir selalu menebak bungkus biskuit sebagai kertas (179 dari 328
+  foto), karena foto bungkus snack di data latihnya hanya 277.
+- Angka 97,3% kemungkinan terlalu tinggi. Foto uji bungkus biskuit berasal
+  dari merek yang sama dengan foto latih, hanya fotonya berbeda.
+- Kekurangan versi 9: kaca bening turun ke 79,9% dan logam ke 82,7%. Kaca
+  bening paling sering ditebak plastik (20 foto).
 
 Versi 8 memakai data yang sama dengan versi 6. Bedanya hanya kelas multilayer
 yang dipecah menjadi "medicine" (kemasan obat) dan "multilayer". Akurasi 13
@@ -278,6 +296,12 @@ Rumah Tangga," Berita Negara RI Tahun 2013 Nomor 470, 2013.
 Set for Landfill Waste Classification Using Deep Learning," Information,
 vol. 14, no. 12, p. 633, 2023. https://doi.org/10.3390/info14120633
 (dataset: https://www.kaggle.com/datasets/joebeachcapital/realwaste)
+
+[13] S. Banerjee, "Biscuit Wrappers Dataset," Kaggle, 2023. Lisensi CC BY-NC 4.0.
+https://www.kaggle.com/datasets/iamsouravbanerjee/biscuit-wrappers-dataset
+
+[14] A. Aldadi, "Arduino Nicla Lays Maza Classification," Kaggle, 2026.
+Lisensi CC0. https://www.kaggle.com/datasets/anasaldadi/arduino-nicla-lays-maza-classification
 
 > Semua sitasi di atas adalah sumber nyata. Periksa ulang tiap tautan dan
 > sesuaikan gaya penulisan (APA/IEEE) dengan ketentuan dosen.
