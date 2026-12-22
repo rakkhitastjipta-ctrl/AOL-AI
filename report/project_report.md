@@ -174,17 +174,41 @@ Versi 6 (12 kelas, + 4.080 foto dunia nyata dari [10] dan [12]):
 Pengelompokan ke 5 jenis sampah:
 
 Hasil di aplikasi mengikuti Pasal 15 Permen PU No. 03/PRT/M/2013 [11], yang
-membagi sampah menjadi paling sedikit 5 jenis. Model versi 9 mengenali 13 benda,
+membagi sampah menjadi paling sedikit 5 jenis. Model versi 10 mengenali 13 benda,
 lalu aplikasi menjumlahkan peluang benda-benda dalam satu jenis.
 
-| Jenis (Pasal 15) | Warna wadah | Kelas model | Akurasi uji versi 9 |
+| Jenis (Pasal 15) | Warna wadah | Kelas model | Akurasi uji versi 10 |
 |---|---|---|---|
-| Sampah B3 | merah | baterai, kemasan obat | 99,3% (280 foto) |
-| Sampah mudah terurai | hijau | organik | 90,6% (351 foto) |
-| Sampah guna ulang | kuning | logam/kaleng, sepatu | 91,1% (777 foto) |
-| Sampah daur ulang | biru | kertas/kardus, plastik, kaca (3 warna), pakaian | 94,4% (2.670 foto) |
-| Sampah lainnya (residu) | abu-abu | sampah campur, kemasan multilayer | 84,7% (518 foto) |
-| **Total** | | | **92,78% (4.596 foto)** |
+| Sampah B3 | merah | baterai, kemasan obat | 94,0% (366 foto) |
+| Sampah mudah terurai | hijau | organik | 90,3% (350 foto) |
+| Sampah guna ulang | kuning | logam/kaleng, sepatu | 91,5% (791 foto) |
+| Sampah daur ulang | biru | kertas/kardus, plastik, kaca (3 warna), pakaian | 96,5% (2.641 foto) |
+| Sampah lainnya (residu) | abu-abu | sampah campur, kemasan multilayer | 83,2% (523 foto) |
+| **Total** | | | **93,49% (4.671 foto)** |
+
+Versi 10 dibuat karena saat dicoba, banyak benda lain ditebak kemasan obat.
+Ada dua penyebab. Pertama, semua foto kemasan obat berasal dari satu sumber
+[8], jadi latar dan cahayanya mirip. Kedua, bobot kelas membuat kelas kecil
+seperti kemasan obat diberi bobot sekitar 3 kali lipat. Perbaikannya:
+
+- Menambah 377 foto strip tablet dari Medicine Tablet Pack Image Dataset [15].
+  60 foto lain disisihkan untuk uji.
+- Bobot kelas diubah memakai akar kuadrat, jadi kelas kecil tetap dibantu
+  tetapi tidak berlebihan.
+
+Uji dengan 5.616 foto bukan obat yang tidak dipakai latihan, ditambah 60 foto
+strip tablet:
+
+| Uji | Versi 9 | Versi 10 |
+|---|---|---|
+| Benda lain ditebak kemasan obat | 93 foto (1,7%) | 27 foto (0,5%) |
+| Kertas ditebak kemasan obat | 62 dari 2.020 | 17 dari 2.020 |
+| Strip tablet dikenali sebagai kemasan obat | 7 dari 60 | 49 dari 60 |
+| Akurasi 13 kelas di data uji | 90,45% | 91,24% |
+
+- Kemasan obat di data uji turun dari 100,0% ke 91,5%, karena data ujinya
+  sekarang juga berisi foto strip tablet yang lebih beragam.
+- Plastik masih kelas paling lemah (76,5%).
 
 Versi 9 menambah 1.126 foto bungkus snack ke kelas multilayer: 1.010 foto
 bungkus biskuit dari Biscuit Wrappers Dataset [13] (10 foto dari tiap 101
@@ -302,6 +326,9 @@ https://www.kaggle.com/datasets/iamsouravbanerjee/biscuit-wrappers-dataset
 
 [14] A. Aldadi, "Arduino Nicla Lays Maza Classification," Kaggle, 2026.
 Lisensi CC0. https://www.kaggle.com/datasets/anasaldadi/arduino-nicla-lays-maza-classification
+
+[15] N. Mishra, "Medicine tablet pack image dataset," Kaggle.
+https://www.kaggle.com/datasets/nitesh31mishra/medicine-tablet-pack-image-dataset
 
 > Semua sitasi di atas adalah sumber nyata. Periksa ulang tiap tautan dan
 > sesuaikan gaya penulisan (APA/IEEE) dengan ketentuan dosen.

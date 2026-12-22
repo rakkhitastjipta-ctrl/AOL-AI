@@ -1,26 +1,26 @@
-Akurasi total data uji: 90.45% (4596 foto)
+Akurasi total data uji: 91.24% (4671 foto)
 
 Akurasi tiap kelas:
-  battery      98.8%  (167 foto)
-  biological   90.9%  (351 foto)
-  brown-glass  86.9%  (122 foto)
-  clothes      99.0%  (1079 foto)
+  battery      97.0%  (167 foto)
+  biological   90.6%  (350 foto)
+  brown-glass  83.6%  (122 foto)
+  clothes      98.9%  (1074 foto)
   green-glass  93.5%  (107 foto)
-  medicine     100.0%  (113 foto)
-  metal        82.7%  (364 foto)
-  multilayer   86.1%  (267 foto)
-  paper        87.0%  (722 foto)
-  plastic      79.6%  (466 foto)
-  shoes        97.8%  (413 foto)
-  trash        84.9%  (251 foto)
-  white-glass  79.9%  (174 foto)
+  medicine     91.5%  (199 foto)
+  metal        83.6%  (359 foto)
+  multilayer   84.3%  (268 foto)
+  paper        92.9%  (717 foto)
+  plastic      76.5%  (451 foto)
+  shoes        98.1%  (432 foto)
+  trash        83.5%  (255 foto)
+  white-glass  95.9%  (170 foto)
 
 Paling sering tertukar (asli -> ditebak):
-  plastic -> metal: 28 foto
-  metal -> plastic: 26 foto
-  paper -> plastic: 24 foto
-  white-glass -> plastic: 20 foto
-  trash -> plastic: 17 foto
-  plastic -> trash: 16 foto
-  plastic -> paper: 16 foto
-  paper -> trash: 16 foto
+  plastic -> white-glass: 24 foto
+  plastic -> paper: 23 foto
+  paper -> plastic: 21 foto
+  metal -> plastic: 20 foto
+  plastic -> metal: 19 foto
+  multilayer -> plastic: 19 foto
+  trash -> plastic: 18 foto
+  biological -> trash: 14 foto
