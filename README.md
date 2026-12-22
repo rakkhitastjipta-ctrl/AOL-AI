@@ -14,19 +14,6 @@ Model yang dipakai adalah MobileNetV2 (transfer learning) dan dilatih untuk
 (kemasan obat), metal, multilayer (bungkus snack), paper (kertas dan kardus),
 plastic, shoes, trash, white-glass.
 
-## Struktur folder
-
-- `src/train.py` untuk melatih model
-- `src/app.py` server Flask untuk versi lokal
-- `src/export_web.py` mengubah model ke TFLite untuk versi Vercel
-- `src/download_data.py` mengunduh dataset utama dari Kaggle
-- `templates/` dan `static/` tampilan versi lokal
-- `web/` versi Vercel, model jalan langsung di browser
-- `models/` model hasil latihan dan hasil evaluasi
-- `report/` laporan, form kontribusi, dan kerangka slide
-
-Folder `data/` tidak ikut di-upload karena ukurannya besar.
-
 ## Cara menjalankan
 
 Butuh Python 3.10 ke atas.
