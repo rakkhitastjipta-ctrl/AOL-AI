@@ -54,7 +54,9 @@ def load_datasets():
 def class_weights(class_names):
     """Bobot tiap kelas: makin sedikit fotonya, makin besar bobotnya."""
     counts = np.array([len(list((DATA_DIR / c).glob("*"))) for c in class_names], dtype=float)
-    weights = counts.sum() / (len(counts) * counts)
+    # pakai akar kuadrat supaya kelas kecil (mis. kemasan obat) tidak terlalu
+    # sering ditebak untuk benda lain
+    weights = np.sqrt(counts.sum() / (len(counts) * counts))
     return {i: float(w) for i, w in enumerate(weights)}
 
 

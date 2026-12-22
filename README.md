@@ -69,3 +69,4 @@ Model lama otomatis disimpan sebagai `models/waste_model_v<nomor>.keras`.
 - RealWaste, Kaggle (joebeachcapital)
 - Biscuit Wrappers Dataset, Kaggle (iamsouravbanerjee), lisensi CC BY-NC 4.0
 - Arduino Nicla Lays Maza Classification, Kaggle (anasaldadi)
+- Medicine Tablet Pack Image Dataset, Kaggle (nitesh31mishra)
