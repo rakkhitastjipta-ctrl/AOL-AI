@@ -1,26 +1,44 @@
-Akurasi total data uji: 91.24% (4671 foto)
+Akurasi total data uji: 89.80% (5500 foto)
+Macro F1 (rata-rata semua kelas, kelas kecil dihitung sama): 0.899
 
 Akurasi tiap kelas:
-  battery      97.0%  (167 foto)
-  biological   90.6%  (350 foto)
-  brown-glass  83.6%  (122 foto)
-  clothes      98.9%  (1074 foto)
-  green-glass  93.5%  (107 foto)
-  medicine     91.5%  (199 foto)
-  metal        83.6%  (359 foto)
-  multilayer   84.3%  (268 foto)
-  paper        92.9%  (717 foto)
-  plastic      76.5%  (451 foto)
-  shoes        98.1%  (432 foto)
-  trash        83.5%  (255 foto)
-  white-glass  95.9%  (170 foto)
+  battery      90.9%  (461 foto)
+  biological   90.9%  (516 foto)
+  clothes      98.4%  (501 foto)
+  glass        86.5%  (498 foto)
+  medicine     96.7%  (483 foto)
+  metal        84.7%  (497 foto)
+  multilayer   94.1%  (512 foto)
+  paper        86.1%  (526 foto)
+  plastic      79.1%  (497 foto)
+  shoes        98.2%  (514 foto)
+  trash        82.0%  (495 foto)
 
 Paling sering tertukar (asli -> ditebak):
-  plastic -> white-glass: 24 foto
-  plastic -> paper: 23 foto
-  paper -> plastic: 21 foto
-  metal -> plastic: 20 foto
-  plastic -> metal: 19 foto
-  multilayer -> plastic: 19 foto
-  trash -> plastic: 18 foto
-  biological -> trash: 14 foto
+  glass -> plastic: 33 foto
+  trash -> plastic: 31 foto
+  plastic -> metal: 29 foto
+  metal -> plastic: 26 foto
+  battery -> metal: 24 foto
+  trash -> paper: 19 foto
+  paper -> plastic: 17 foto
+  biological -> trash: 17 foto
+
+Precision, recall, dan F1 tiap kelas:
+              precision    recall  f1-score   support
+
+     battery      0.970     0.909     0.938       461
+  biological      0.904     0.909     0.906       516
+     clothes      0.970     0.984     0.977       501
+       glass      0.917     0.865     0.890       498
+    medicine      0.943     0.967     0.955       483
+       metal      0.803     0.847     0.825       497
+  multilayer      0.949     0.941     0.945       512
+       paper      0.855     0.861     0.858       526
+     plastic      0.746     0.791     0.768       497
+       shoes      0.982     0.982     0.982       514
+       trash      0.858     0.820     0.839       495
+
+    accuracy                          0.898      5500
+   macro avg      0.900     0.898     0.899      5500
+weighted avg      0.899     0.898     0.898      5500

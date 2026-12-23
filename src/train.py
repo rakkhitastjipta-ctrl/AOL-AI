@@ -26,6 +26,7 @@ from pathlib import Path
 
 import numpy as np
 import tensorflow as tf
+from sklearn.metrics import classification_report, f1_score
 from tensorflow.keras import layers, models
 from tensorflow.keras.applications import MobileNetV2
 
@@ -98,7 +99,9 @@ def evaluate(model, val_ds, class_names):
     for t, p in zip(y_true, y_pred):
         cm[t, p] += 1
 
-    lines = [f"Akurasi total data uji: {np.mean(y_true == y_pred):.2%} ({len(y_true)} foto)", "",
+    macro_f1 = f1_score(y_true, y_pred, average="macro")
+    lines = [f"Akurasi total data uji: {np.mean(y_true == y_pred):.2%} ({len(y_true)} foto)",
+             f"Macro F1 (rata-rata semua kelas, kelas kecil dihitung sama): {macro_f1:.3f}", "",
              "Akurasi tiap kelas:"]
     for i, c in enumerate(class_names):
         lines.append(f"  {c:12s} {cm[i, i] / cm[i].sum():.1%}  ({cm[i].sum()} foto)")
@@ -107,6 +110,10 @@ def evaluate(model, val_ds, class_names):
     off = [(cm[i, j], i, j) for i in range(n) for j in range(n) if i != j and cm[i, j] > 0]
     for count, i, j in sorted(off, reverse=True)[:8]:
         lines.append(f"  {class_names[i]} -> {class_names[j]}: {count} foto")
+
+    lines += ["", "Precision, recall, dan F1 tiap kelas:",
+              classification_report(y_true, y_pred, labels=list(range(n)),
+                                    target_names=class_names, digits=3, zero_division=0)]
     return "\n".join(lines)
 
 

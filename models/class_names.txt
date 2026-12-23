@@ -1,8 +1,7 @@
 battery
 biological
-brown-glass
 clothes
-green-glass
+glass
 medicine
 metal
 multilayer
@@ -10,4 +9,3 @@ paper
 plastic
 shoes
 trash
-white-glass

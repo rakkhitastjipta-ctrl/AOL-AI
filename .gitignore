@@ -224,6 +224,7 @@ __marimo__/
 
 # Project
 data/
+data_cadangan/
 __pycache__/
 *.pyc
 *.log
