@@ -53,6 +53,8 @@ CLASS_INFO = {
                     "tip": "Hati-hati jika pecah. Bungkus dulu sebelum dibuang."},
     "clothes": {"name": "Pakaian", "recycle": "ya", "bin": "biru",
                 "tip": "Kain bisa didaur ulang. Jika masih layak, donasikan."},
+    "glass": {"name": "Kaca", "recycle": "ya", "bin": "biru",
+              "tip": "Hati-hati jika pecah. Bungkus dulu sebelum dibuang."},
     "green-glass": {"name": "Kaca Hijau", "recycle": "ya", "bin": "biru",
                     "tip": "Hati-hati jika pecah. Bungkus dulu sebelum dibuang."},
     "metal": {"name": "Logam / Kaleng", "recycle": "ya", "bin": "kuning",

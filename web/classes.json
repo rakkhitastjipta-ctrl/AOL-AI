@@ -24,18 +24,6 @@
   "id": "biological"
  },
  {
-  "name": "Kaca Cokelat",
-  "recycle": "ya",
-  "bin": {
-   "name": "Biru",
-   "jenis": "Sampah Daur Ulang",
-   "desc": "bisa dipakai lagi setelah diolah",
-   "color": "#1565c0"
-  },
-  "tip": "Hati-hati jika pecah. Bungkus dulu sebelum dibuang.",
-  "id": "brown-glass"
- },
- {
   "name": "Pakaian",
   "recycle": "ya",
   "bin": {
@@ -48,7 +36,7 @@
   "id": "clothes"
  },
  {
-  "name": "Kaca Hijau",
+  "name": "Kaca",
   "recycle": "ya",
   "bin": {
    "name": "Biru",
@@ -57,7 +45,7 @@
    "color": "#1565c0"
   },
   "tip": "Hati-hati jika pecah. Bungkus dulu sebelum dibuang.",
-  "id": "green-glass"
+  "id": "glass"
  },
  {
   "name": "Kemasan Obat",
@@ -142,17 +130,5 @@
   },
   "tip": "Buang ke tempat sampah residu.",
   "id": "trash"
- },
- {
-  "name": "Kaca Bening",
-  "recycle": "ya",
-  "bin": {
-   "name": "Biru",
-   "jenis": "Sampah Daur Ulang",
-   "desc": "bisa dipakai lagi setelah diolah",
-   "color": "#1565c0"
-  },
-  "tip": "Hati-hati jika pecah. Bungkus dulu sebelum dibuang.",
-  "id": "white-glass"
  }
 ]

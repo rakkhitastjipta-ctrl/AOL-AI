@@ -10,9 +10,9 @@ tempat sampahnya.
 Versi online: https://aol-ai-web.vercel.app
 
 Model yang dipakai adalah MobileNetV2 (transfer learning) dan dilatih untuk
-13 kelas: battery, biological, brown-glass, clothes, green-glass, medicine
+11 kelas: battery, biological, clothes, glass (kaca semua warna), medicine
 (kemasan obat), metal, multilayer (bungkus snack), paper (kertas dan kardus),
-plastic, shoes, trash, white-glass.
+plastic, shoes, trash. Tiap kelas berisi 2.500 foto.
 
 ## Cara menjalankan
 
@@ -46,7 +46,15 @@ melatih ulang.
 python src/download_data.py
 ```
 
-3. Taruh foto tambahan di `data/<nama kelas>/` kalau ada, lalu latih:
+3. Taruh foto tambahan di `data/<nama kelas>/` kalau ada. Kalau jumlah foto
+   tiap kelas tidak seimbang, jalankan dulu:
+
+```
+python src/balance_data.py
+```
+
+   Skrip ini menggabung 3 kelas kaca dan membatasi tiap kelas maksimal 2.500
+   foto. Foto sisanya dipindah ke `data_cadangan/`, tidak dihapus. Lalu latih:
 
 ```
 python src/train.py
@@ -70,3 +78,13 @@ Model lama otomatis disimpan sebagai `models/waste_model_v<nomor>.keras`.
 - Biscuit Wrappers Dataset, Kaggle (iamsouravbanerjee), lisensi CC BY-NC 4.0
 - Arduino Nicla Lays Maza Classification, Kaggle (anasaldadi)
 - Medicine Tablet Pack Image Dataset, Kaggle (nitesh31mishra)
+- The Drug Name Detection Dataset, Kaggle (pkdarabi), lisensi CC BY 4.0
+- Yolocilin Medicine Box Detection, Kaggle (melikeklahc), lisensi CC BY 4.0
+- Fake vs Real Medicine Dataset, Kaggle (surajkumarjha1)
+- Recycle Waste, Kaggle (apadoss), lisensi Apache 2.0
+- E-Waste Image Dataset, Kaggle (akshat103), lisensi Apache 2.0
+- Waste Classification Dataset, Kaggle (kaanerkez), lisensi CDLA-Permissive 1.0
+- Object Detection: Batteries, Dice, and Toy Cars, Kaggle (markcsizmadia), lisensi CC0
+- Unified Waste Classification Dataset, Kaggle (siddhantmaji), lisensi MIT,
+  hanya foto asli (foto hasil augmentasi tidak dipakai)
+- Cigarette Butt, Kaggle (estebanpacanchique)

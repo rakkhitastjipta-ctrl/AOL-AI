@@ -174,17 +174,93 @@ Versi 6 (12 kelas, + 4.080 foto dunia nyata dari [10] dan [12]):
 Pengelompokan ke 5 jenis sampah:
 
 Hasil di aplikasi mengikuti Pasal 15 Permen PU No. 03/PRT/M/2013 [11], yang
-membagi sampah menjadi paling sedikit 5 jenis. Model versi 10 mengenali 13 benda,
+membagi sampah menjadi paling sedikit 5 jenis. Model versi 14 mengenali 11 benda,
 lalu aplikasi menjumlahkan peluang benda-benda dalam satu jenis.
 
-| Jenis (Pasal 15) | Warna wadah | Kelas model | Akurasi uji versi 10 |
+| Jenis (Pasal 15) | Warna wadah | Kelas model | Akurasi uji versi 14 |
 |---|---|---|---|
-| Sampah B3 | merah | baterai, kemasan obat | 94,0% (366 foto) |
-| Sampah mudah terurai | hijau | organik | 90,3% (350 foto) |
-| Sampah guna ulang | kuning | logam/kaleng, sepatu | 91,5% (791 foto) |
-| Sampah daur ulang | biru | kertas/kardus, plastik, kaca (3 warna), pakaian | 96,5% (2.641 foto) |
-| Sampah lainnya (residu) | abu-abu | sampah campur, kemasan multilayer | 83,2% (523 foto) |
-| **Total** | | | **93,49% (4.671 foto)** |
+| Sampah B3 | merah | baterai, kemasan obat | 94,2% (944 foto) |
+| Sampah mudah terurai | hijau | organik | 90,5% (516 foto) |
+| Sampah guna ulang | kuning | logam/kaleng, sepatu | 90,8% (1.011 foto) |
+| Sampah daur ulang | biru | kertas/kardus, plastik, kaca, pakaian | 92,5% (2.022 foto) |
+| Sampah lainnya (residu) | abu-abu | sampah campur, kemasan multilayer | 88,0% (1.007 foto) |
+| **Total** | | | **91,47% (5.500 foto)** |
+
+Versi 11 sampai 14 dibuat karena dosen menilai jumlah foto tiap kelas terlalu
+tidak seimbang. Di versi 10, kelas pakaian punya 5.325 foto, sedangkan kaca
+cokelat hanya 607 foto (8,8 kali lipat). Model jadi lebih condong ke kelas yang
+fotonya banyak.
+
+Langkah yang kami lakukan:
+
+- Tiga kelas kaca (bening, hijau, cokelat) digabung menjadi satu kelas "kaca",
+  karena ketiganya masuk tempat sampah yang sama. Jumlah kelas menjadi 11.
+- Kelas yang fotonya terlalu banyak dibatasi. Foto sisanya disimpan di
+  `data_cadangan/`, tidak dihapus.
+- Kelas yang fotonya kurang ditambah dari dataset baru, sampai tiap kelas
+  berisi 2.500 foto. Foto yang sama dengan foto lama dilewati (dicek dengan
+  sidik jari gambar 8x8).
+- Foto dari internet yang tidak layak (poster, infografis, gambar kosong)
+  dibuang. Sebagian dibuang manual (semua foto dari satu dataset yang isinya
+  banyak poster), sisanya dicek dengan model versi 13: kalau kelas aslinya
+  tidak masuk 3 tebakan teratas, fotonya dibuang.
+- Hasil uji sekarang juga menampilkan macro F1, yaitu rata-rata nilai F1 semua
+  kelas. Nilai ini adil untuk kelas kecil, karena tiap kelas dihitung sama.
+
+| | Versi 10 | Versi 11 | Versi 12 | Versi 13 | Versi 14 |
+|---|---|---|---|---|---|
+| Jumlah kelas | 13 | 11 | 11 | 11 | 11 |
+| Batas foto per kelas | - | 1.500 | 2.000 | 2.000 | 2.500 |
+| Cara memilih foto | - | acak | foto dunia nyata didahulukan | acak | acak + foto baru |
+| Total foto | 23.359 | 15.041 | 18.275 | 18.275 | 27.500 |
+| Selisih kelas terbesar | 8,8x | 1,7x | 2,2x | 2,2x | 1,0x |
+| Akurasi data uji | 91,24% | 88,90% | 88,89% | 89,33% | 89,80% |
+| Macro F1 | - | 0,893 | 0,894 | 0,898 | 0,899 |
+
+Foto tambahan versi 14:
+
+| Kelas | Foto lama | Foto baru | Sumber foto baru |
+|---|---|---|---|
+| Baterai | 945 | 1.555 | Batteries/Dice/Toy Cars [21] (potongan), Recycle Waste [18], Waste Classification [20], Unified Waste [22], E-Waste [19] |
+| Kemasan obat | 896 | 1.604 | Drug Name Detection [16], Medicine Box Detection [17], Fake vs Real Medicine [23] |
+| Multilayer | 1.403 | 1.097 | Biscuit Wrappers [13] (foto lain dari merek yang sama) |
+| Sampah campur | 1.297 | 1.203 | Cigarette Butt [24] (potongan), Household Waste [10], Unified Waste [22], RealWaste [12], Waste Classification [20] |
+| Logam | 1.872 | 628 | Household Waste [10], Unified Waste [22], Recycle Waste [18], RealWaste [12] |
+| Organik | 1.885 | 615 | RealWaste [12], Waste Classification [20], Unified Waste [22], Household Waste [10], Recycle Waste [18] |
+| Kaca | 2.011 | 489 | Unified Waste [22], Household Waste [10], Recycle Waste [18], RealWaste [12], Waste Classification [20] |
+| Plastik | 2.177 | 323 | Household Waste [10], RealWaste [12], Recycle Waste [18], Unified Waste [22] |
+| Sepatu | 1.977 | 523 | Household Waste [10] |
+| Pakaian, kertas | lebih dari 2.500 | - | dibatasi 2.500 |
+
+Untuk membandingkan secara adil, kami memakai dua set foto yang tidak dipakai
+latihan oleh semua versi:
+
+- Set A: 1.000 foto baru (100 per kelas, kecuali sepatu), diambil dari dataset
+  baru di atas lalu disisihkan sebelum latihan.
+- Set B: 4.555 foto, yaitu 4.167 foto dari Garbage Dataset V2 dan Garbage
+  Images Dataset (organik, logam, kertas, plastik), ditambah 328 foto bungkus
+  snack dan 60 foto strip tablet. Folder "trash" dari dataset itu tidak
+  dipakai, karena isinya campur (baju, sepatu, buah).
+
+| Uji | Versi 10 | Versi 13 | Versi 14 |
+|---|---|---|---|
+| Set A: benda | 69,1% | 68,1% | 82,4% |
+| Set A: 5 jenis | 75,4% | 76,6% | 87,1% |
+| Set B: benda | 75,9% | 75,0% | 72,2% |
+| Set B: rata-rata per kelas | 81,6% | 82,8% | 81,0% |
+| Set B: 5 jenis | 86,1% | 83,2% | 81,8% |
+| Set B: benda lain ditebak kemasan obat | 19 | 176 | 121 |
+
+- Versi 14 jauh lebih baik di Set A, terutama baterai (65% ke 84%), kaca
+  (66% ke 80%), dan kemasan obat (11% ke 95%).
+- Di Set B, versi 14 sedikit lebih rendah, terutama kertas (67% ke 58%).
+  Sebagian kertas ditebak kemasan obat, karena foto kemasan obat baru banyak
+  berupa kotak obat dari karton, yang mirip kertas.
+- Versi 11 sampai 13 hanya membatasi kelas besar tanpa menambah foto. Hasilnya
+  di foto baru tidak lebih baik dari versi 10. Jadi menyeimbangkan dengan
+  membuang foto saja tidak cukup; kelas kecil juga perlu ditambah fotonya.
+- Kami memakai versi 14, karena datanya seimbang dan hasilnya paling baik di
+  foto yang paling beragam (Set A).
 
 Versi 10 dibuat karena saat dicoba, banyak benda lain ditebak kemasan obat.
 Ada dua penyebab. Pertama, semua foto kemasan obat berasal dari satu sumber
@@ -329,6 +405,33 @@ Lisensi CC0. https://www.kaggle.com/datasets/anasaldadi/arduino-nicla-lays-maza-
 
 [15] N. Mishra, "Medicine tablet pack image dataset," Kaggle.
 https://www.kaggle.com/datasets/nitesh31mishra/medicine-tablet-pack-image-dataset
+
+[16] pkdarabi, "The Drug Name Detection Dataset," Kaggle. Lisensi CC BY 4.0.
+https://www.kaggle.com/datasets/pkdarabi/the-drug-name-detection-dataset
+
+[17] melikeklahc, "Yolocilin Medicine Box Detection (YOLOv8)," Kaggle. Lisensi CC BY 4.0.
+https://www.kaggle.com/datasets/melikeklahc/yolocilin-medicine-box-detection
+
+[18] apadoss, "recycle-waste," Kaggle. Lisensi Apache 2.0.
+https://www.kaggle.com/datasets/apadoss/recycle-waste
+
+[19] akshat103, "E Waste Image Dataset," Kaggle. Lisensi Apache 2.0.
+https://www.kaggle.com/datasets/akshat103/e-waste-image-dataset
+
+[20] kaanerkez, "Waste Classfication Dataset," Kaggle. Lisensi CDLA-Permissive 1.0.
+https://www.kaggle.com/datasets/kaanerkez/waste-classfication-dataset
+
+[21] M. Csizmadia, "Object Detection: Batteries, Dice, and Toy Cars," Kaggle. Lisensi CC0.
+https://www.kaggle.com/datasets/markcsizmadia/object-detection-batteries-dices-and-toy-cars
+
+[22] siddhantmaji, "Unified Waste Classification Dataset," Kaggle. Lisensi MIT.
+https://www.kaggle.com/datasets/siddhantmaji/unified-waste-classification-dataset
+
+[23] surajkumarjha1, "Fake vs Real Medicine Dataset (images)," Kaggle.
+https://www.kaggle.com/datasets/surajkumarjha1/fake-vs-real-medicine-datasets-images
+
+[24] estebanpacanchique, "Cigarette butt," Kaggle.
+https://www.kaggle.com/datasets/estebanpacanchique/cigarette-butt
 
 > Semua sitasi di atas adalah sumber nyata. Periksa ulang tiap tautan dan
 > sesuaikan gaya penulisan (APA/IEEE) dengan ketentuan dosen.
